@@ -1,0 +1,44 @@
+[
+ {
+  "name": "ledgerlift",
+  "x": 0.8,
+  "y": 0.86,
+  "label": "Second payment refused"
+ },
+ {
+  "name": "lantern",
+  "x": 0.45,
+  "y": 0.66,
+  "label": "Read-then-write at line 47"
+ },
+ {
+  "name": "tollgate",
+  "x": 0.88,
+  "y": 0.38,
+  "label": "Signature verified"
+ },
+ {
+  "name": "procura",
+  "x": 0.7,
+  "y": 0.89,
+  "label": "Related-party supplier flagged"
+ },
+ {
+  "name": "tenancy",
+  "x": 0.88,
+  "y": 0.31,
+  "label": "Balance after payment"
+ },
+ {
+  "name": "taskline",
+  "x": 0.67,
+  "y": 0.26,
+  "label": "Column at its limit, 3 of 3"
+ },
+ {
+  "name": "signalroom",
+  "x": 0.64,
+  "y": 0.82,
+  "label": "Outlier with cited evidence"
+ }
+]
