@@ -37,8 +37,8 @@
 
 <div class="anchors"><a href="#decision">Decision</a><a href="#source">Code</a><a href="#test">Test</a></div></div>
 <figure class="visual"><button type="button" data-full="assets/slides/tollgate-1440.webp"><span class="sr">Enlarge screenshot. </span><div class="frame"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>tollgate · event inspector</span></div>
-<img src="assets/slides/tollgate-1440.webp" srcset="assets/slides/tollgate-720.webp 720w, assets/slides/tollgate-1440.webp 1440w" sizes="(min-width: 1024px) 56vw, 92vw" width="1440" height="900" alt="Tollgate: Signature verified"></div></button>
-<figcaption>Signature verified. Select to enlarge.</figcaption></figure>
+<img src="assets/slides/tollgate-1440.webp" srcset="assets/slides/tollgate-720.webp 720w, assets/slides/tollgate-1440.webp 1440w" sizes="(min-width: 1024px) 56vw, 92vw" width="1440" height="900" alt="Tollgate: Sent twice, stored once"></div></button>
+<figcaption>Sent twice, stored once. Select to enlarge.</figcaption></figure>
 </div>
 <section class="demo" id="demo" aria-label="Detail"><div class="wrap"><figure class="visual" style="max-width:686px;margin:auto"><button type="button" data-full="assets/work/tollgate-context.webp" aria-label="Enlarge Tollgate · Refund retry"><div class="frame"><img src="assets/work/tollgate-detail.webp" width="343" height="174" alt="Tollgate · Refund retry" loading="lazy" style="aspect-ratio:auto;view-transition-name:none"></div></button><figcaption>Tollgate · Refund retry. Select to enlarge.</figcaption></figure></div></section>
 <div class="wrap reading">
@@ -46,7 +46,7 @@
  <section id="decision"><h2>The constraint</h2><p>A gateway can acknowledge a notification and crash before scheduling the work. Waiting for the entire operation also gives a provider a reason to retry. This demo uses fictional events and moves no money.</p><h2>The decision</h2><p>The gateway saves the event identity and its outbox job in one transaction. A worker applies the change and records each attempt. A failed handler rolls back its changes before the worker schedules a retry.</p>
  <div class="compare"><div><h3>Failure to prevent</h3>A crash between saving an event and scheduling its job can leave a notification stranded.</div><div><h3>Expected behaviour</h3>The event and job commit together. Support can follow parked, retried and completed work in the event history.</div></div>
  <p>A successful acknowledgement means the event is durable. The worker can still need another attempt.</p><details id="record"><summary>Architecture decision · 0001-outbox</summary><p> 1 · Commit before acknowledging</p><p>Context A slow processor invites delivery retries. A crash between storage and scheduling can lose work.</p><p>Decision Commit an immutable event identity and a job together. Let the worker change the payment, job and history in one transaction.</p><p>Alternatives Inline processing delays the response. A separate broker introduces a second write and more infrastructure.</p><p>Consequences Acknowledgement means durable receipt. Operators must monitor the queue. A future external side effect needs its own idempotency key.</p></details></section>
- <section id="source"><h2>Python event processing</h2><p class="ref">Source · tollgate / 10a6ae4</p><div class="walk"><div class="steps-col"><div class="say" data-lines="73-75"><b>One transaction per job</b>The handler’s writes and the job’s state commit together, or not at all.</div><div class="say" data-lines="76-77"><b>Park or retry</b>A Park exception, such as a refund that arrived first, parks the job. Anything else is retried.</div><div class="say" data-lines="78-78"><b>Store little</b>Only a parked job keeps its message. Other failures store the exception name, not the payload.</div></div><div class="code"><div class="snippet"><div class="file">app/worker.py · L73–78</div><div class="scroller"><pre tabindex="0" data-start="73" aria-label="Code excerpt, app/worker.py · L73–78"><code>try:
+ <section id="source"><h2>Python event processing</h2><p class="ref">Source · <a href="https://github.com/SIRWAKAZ/tollgate/tree/631dedc">tollgate / 631dedc</a></p><div class="walk"><div class="steps-col"><div class="say" data-lines="73-75"><b>One transaction per job</b>The handler’s writes and the job’s state commit together, or not at all.</div><div class="say" data-lines="76-77"><b>Park or retry</b>A Park exception, such as a refund that arrived first, parks the job. Anything else is retried.</div><div class="say" data-lines="78-78"><b>Store little</b>Only a parked job keeps its message. Other failures store the exception name, not the payload.</div></div><div class="code"><div class="snippet"><div class="file">app/worker.py · L73–78</div><div class="scroller"><pre tabindex="0" data-start="73" aria-label="Code excerpt, app/worker.py · L73–78"><code>try:
     with conn.transaction():
         state = handler(conn, job)
 except Exception as exc:
@@ -63,7 +63,7 @@ except Exception as exc:
     process(crash)
     assert not db.execute(&#x27;select * from payments&#x27;).fetchall()
     assert db.execute(&#x27;select reason from outbox&#x27;).fetchone() == (&#x27;TimeoutError&#x27;,)</code></pre></div></div>
- <p class="provenance">Committed excerpts from tollgate · 10a6ae4. <a href="#record">Read the decision</a></p></section>
+ <p class="provenance">Committed excerpts from tollgate · 631dedc. <a href="#record">Read the decision</a></p></section>
  <figure class="visual figure"><button type="button" data-full="assets/work/tollgate-inspector.webp"><span class="sr">Enlarge screenshot. </span><div class="frame"><img src="assets/work/tollgate-inspector.webp" width="1220" height="820" alt="Event inspector" loading="lazy" decoding="async" style="aspect-ratio:auto;view-transition-name:none"></div></button><figcaption>Event inspector. Select to enlarge.</figcaption></figure>
  </div>
 <a class="next" href="procura.html"><span>Next project</span><strong>Procura →</strong></a>
@@ -76,7 +76,6 @@ except Exception as exc:
 </main>
 <footer class="foot"><div class="wrap">
 <span><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:8px"></span>Harare <time class="harare">CAT</time> · Available now</span>
-<span>Built with AI assistance; I reviewed, tested and can explain every change.</span>
 <a href="#top">Back to top ↑</a>
 </div></footer>
 <span class="sr" id="status" role="status"></span>

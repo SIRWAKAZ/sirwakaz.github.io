@@ -7,8 +7,8 @@ SLIDES = [
  # name, source, top offset after scaling to 1440 wide, proof (x, y), label
  ('ledgerlift', W/'ledgerlift-lab-1440.webp', 0, (.80, .86), 'Second payment refused'),
  ('lantern', Path('assets/lantern.jpg'), 0, (.45, .66), 'Read-then-write at line 47'),
- ('tollgate', W/'tollgate-inspector.webp', 0, (.88, .38), 'Signature verified'),
- ('procura', SHOTS/'procura-1440-dark.webp', 40, (.70, .89), 'Related-party supplier flagged'),
+ ('tollgate', W/'tollgate-duplicate-1440.webp', 0, (.65, .45), 'Sent twice, stored once'),
+ ('procura', W/'procura-short-1440.webp', 0, (.70, .42), '40 short on receipt'),
  ('tenancy', W/'tenancy-ledger-1440.webp', 0, (.88, .31), 'Balance after payment'),
  ('taskline', W/'taskline-board-1440.webp', 0, (.67, .26), 'Column at its limit, 3 of 3'),
  ('signalroom', W/'signalroom-alert-1440.webp', 60, (.64, .82), 'Outlier with cited evidence'),

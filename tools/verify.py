@@ -8,7 +8,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.links, self.eager = set(), [], {path}
         source = path.read_text()
-        assert source.count('Built with AI assistance; I reviewed, tested and can explain every change.') == 1, path
+        assert 'AI assistance' not in source, path
         assert 'ai-log' not in source, path
         self.feed(source)
 

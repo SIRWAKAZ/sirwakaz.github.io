@@ -13,15 +13,15 @@
  },
  {
   "name": "tollgate",
-  "x": 0.88,
-  "y": 0.38,
-  "label": "Signature verified"
+  "x": 0.65,
+  "y": 0.45,
+  "label": "Sent twice, stored once"
  },
  {
   "name": "procura",
   "x": 0.7,
-  "y": 0.89,
-  "label": "Related-party supplier flagged"
+  "y": 0.42,
+  "label": "40 short on receipt"
  },
  {
   "name": "tenancy",

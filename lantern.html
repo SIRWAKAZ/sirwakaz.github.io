@@ -46,7 +46,7 @@
  <section id="decision"><h2>The constraint</h2><p>A plausible explanation can point to a real file and still invent a method. Running an unfamiliar application just to inspect it also introduces unnecessary risk.</p><h2>The decision</h2><p>Roslyn reads C# syntax without starting the target app. Each optional AI explanation must name a file, line and symbols. Lantern keeps unsupported claims visible so the reader can inspect the mismatch.</p>
  <div class="compare"><div><h3>Failure to prevent</h3>A citation looks convincing because the file exists.</div><div><h3>Expected behaviour</h3>The verifier checks the cited line and looks for named evidence, including identifiers in the prose.</div></div>
  <p>A verified symbol can still appear in a misleading sentence. The reader makes the final judgement.</p><details id="record"><summary>Architecture decision · 0002-verification</summary><p> 0002 · Keep claims and check their citations</p><p>Context. A plausible explanation can invent a method, a table or a source location.</p><p>Decision. Require JSON statements with a file alias, line and symbols. Resolve the alias locally. Compare identifiers with the line and the extracted facts. Show unsupported text and the reason for its verdict.</p><p>Alternatives. Trusting fluent prose hides errors. Discarding failed statements hides the model&#x27;s failure rate.</p><p>Consequences. A reviewer can find weak citations quickly. A genuine name cannot prove control flow, intent or causality. Language patterns catch some omissions from the symbol list. Human review remains essential.</p></details></section>
- <section id="source"><h2>C# source analysis</h2><p class="ref">Source · lantern / d7d36e7</p><div class="walk"><div class="steps-col"><div class="say" data-lines="37-38"><b>Was the file scanned?</b>A citation to a file Lantern never scanned is marked unverified, with the reason.</div><div class="say" data-lines="39-40"><b>Does the line exist?</b>A line number outside the file is also unverified. Nothing is silently dropped.</div><div class="say" data-lines="41-41"><b>Read the cited line</b>Only then is the line itself read, so the symbol check that follows works on real text.</div></div><div class="code"><div class="snippet"><div class="file">src/Lantern.Verify/Verifier.cs · L37–41</div><div class="scroller"><pre tabindex="0" data-start="37" aria-label="Code excerpt, src/Lantern.Verify/Verifier.cs · L37–41"><code>if (!atlas.Files.TryGetValue(c.File,out var lines))
+ <section id="source"><h2>C# source analysis</h2><p class="ref">Source · <a href="https://github.com/SIRWAKAZ/lantern/tree/0530712">lantern / 0530712</a></p><div class="walk"><div class="steps-col"><div class="say" data-lines="37-38"><b>Was the file scanned?</b>A citation to a file Lantern never scanned is marked unverified, with the reason.</div><div class="say" data-lines="39-40"><b>Does the line exist?</b>A line number outside the file is also unverified. Nothing is silently dropped.</div><div class="say" data-lines="41-41"><b>Read the cited line</b>Only then is the line itself read, so the symbol check that follows works on real text.</div></div><div class="code"><div class="snippet"><div class="file">src/Lantern.Verify/Verifier.cs · L37–41</div><div class="scroller"><pre tabindex="0" data-start="37" aria-label="Code excerpt, src/Lantern.Verify/Verifier.cs · L37–41"><code>if (!atlas.Files.TryGetValue(c.File,out var lines))
     return new(c,&quot;Unverified&quot;,&quot;File was not scanned.&quot;,false);
 if (c.Line &lt; 1 || c.Line &gt; lines.Length)
     return new(c,&quot;Unverified&quot;,&quot;Line does not exist.&quot;,false);
@@ -61,7 +61,7 @@ var line = lines[c.Line-1];</code></pre></div></div></div></div></section>
     Assert.Contains(&quot;ProcessRefund&quot;, claims[1].Reason);
     Assert.Contains(&quot;Refunds&quot;,claims[3].Reason);
 }</code></pre></div></div>
- <p class="provenance">Committed excerpts from lantern · d7d36e7. <a href="#record">Read the decision</a></p></section>
+ <p class="provenance">Committed excerpts from lantern · 0530712. <a href="#record">Read the decision</a></p></section>
  
  </div>
 <a class="next" href="tollgate.html"><span>Next project</span><strong>Tollgate →</strong></a>
@@ -74,7 +74,6 @@ var line = lines[c.Line-1];</code></pre></div></div></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <span><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:8px"></span>Harare <time class="harare">CAT</time> · Available now</span>
-<span>Built with AI assistance; I reviewed, tested and can explain every change.</span>
 <a href="#top">Back to top ↑</a>
 </div></footer>
 <span class="sr" id="status" role="status"></span>

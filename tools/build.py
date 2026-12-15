@@ -8,7 +8,7 @@ LEGACY = Path('../portfolio/content/legacy-pages')
 FACTS = {p['repo']: {'commits': p['commits']['value'], 'tests': p['testCases']['value']}
          for p in json.loads(Path('../portfolio/content/projects.json').read_text())}
 EMAIL = 'princewakaz001@gmail.com'
-AI_LINE = 'Built with AI assistance; I reviewed, tested and can explain every change.'
+GH = 'https://github.com/SIRWAKAZ/'
 REBUILT = ('Rebuilt in December 2026 from the kind of systems I worked on during my internship at '
            'Cicosy Corporation. New code, no Cicosy code or data.')
 
@@ -113,7 +113,6 @@ def hire(home):
 def footer(home):
     return f'''<footer class="foot"><div class="wrap">
 <span><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:8px"></span>Harare <time class="harare">CAT</time> · Available now</span>
-<span>{AI_LINE}</span>
 <a href="#top">Back to top ↑</a>
 </div></footer>
 <span class="sr" id="status" role="status"></span>
@@ -166,7 +165,7 @@ def home():
 {img(p['slug'], p['name'] + ': ' + s['label'], eager=k == 0)}<figcaption class="note{below}" style="--shift:{shift}"><b>{esc(s['label'])}</b></figcaption></figure>''')
         tabs.append(f'<button class="tab" role="tab" id="tab-{p["slug"]}" aria-controls="slide-{p["slug"]}" aria-selected="{str(k == 0).lower()}" tabindex="{0 if k == 0 else -1}"><span class="fill"></span>{p["name"]}<small>{p["lang"]}</small></button>')
         metas.append(f'''<div class="meta" aria-hidden="{str(k != 0).lower()}"><h3>{p['name']}</h3><p>{esc(p['outcome'])}</p>{chips(p['stack'])}
-<div class="links"><a href="{p['slug']}.html">Case study</a><a href="{p['slug']}.html#source">Code</a></div></div>''')
+<div class="links"><a href="{p['slug']}.html">Case study</a><a href="{GH}{p['slug']}">Code</a></div></div>''')
 
     items = []
     for k, p in enumerate(P):
@@ -175,7 +174,7 @@ def home():
         items.append(f'''<li class="item" id="work-{p['slug']}"><span class="num">{k+1:02d}</span>
 <h3><a href="{p['slug']}.html">{p['name']}</a></h3>
 <div class="what"><p>{esc(p['outcome'])}</p>{chips(p['stack'])}</div>
-<div class="links"><a href="{p['slug']}.html">Case study</a><a href="{p['slug']}.html#source">Code</a></div></li>''')
+<div class="links"><a href="{p['slug']}.html">Case study</a><a href="{GH}{p['slug']}">Code</a></div></li>''')
     peeks = ''.join(f'<img src="assets/slides/{p["slug"]}-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async">' for p in P)
 
     legacy_home = Path('../portfolio/content/legacy-pages/index.html').read_text()
@@ -183,7 +182,7 @@ def home():
     method = re.sub(r'<a href="([^"]+)">([^<]+?) ↗</a>', r'<div class="links"><a href="\1">\2</a></div>', method)
     method = method.replace('href="#fix"', 'href="ledgerlift.html#demo"')
     evidence = re.search(r'<tbody>(.*?)</tbody>', legacy_home, re.S).group(1)
-    evidence = re.sub(r'<td><a href="([^"]+)">Code ↗</a> <a href="([^"]+)">Test ↗</a></td>', r'<td><div class="links"><a href="\1">Code</a><a href="\2">Test</a></div></td>', evidence)
+    evidence = re.sub(r'<td><a href="([a-z]+)\.html#source">Code ↗</a> <a href="([^"]+)">Test ↗</a></td>', lambda m: f'<td><div class="links"><a href="{GH}{m[1]}">Code</a><a href="{m[2]}">Test</a></div></td>', evidence)
     resume = re.search(r'<div class="resume">(.*?)</div></section>', legacy_home, re.S).group(1)
     resume = resume.replace('<span class="counter">17</span>', '17')
 
@@ -276,6 +275,7 @@ def case(k):
                 f'<figcaption>{label}. Select to enlarge.</figcaption></figure>')
     reading = re.sub(r'<figure class="device".*?</figure>', inline_fig, reading, flags=re.S)
     reading = reading.replace('<p class="reference">', '<p class="ref">')
+    reading = re.sub(r'<p class="ref">Source · ([a-z]+) / ([0-9a-f]{7})</p>', lambda m: f'<p class="ref">Source · <a href="{GH}{m[1]}/tree/{m[2]}">{m[1]} / {m[2]}</a></p>', reading)
     # each snippet: the one in #source gets the line-by-line walk
     parts = re.split(r'(<section id="source">.*?</section>)', reading, flags=re.S)
     out = []
