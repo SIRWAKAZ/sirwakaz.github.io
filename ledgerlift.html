@@ -37,7 +37,7 @@
 <div class="outcome" role="status"><strong>$600</strong><span>$100 overpaid</span></div>
 <p class="reason">Both clerks read $500 due before either writes.</p>
 <div class="labfoot"><button class="run" hidden>Replay with lock</button><a href="ledgerlift.html#test">See the test ↗</a></div>
-<noscript>With locking, the first clerk pays $300. The second payment is refused because only $200 remains due.</noscript></div><p class="pending">Concurrency lab screenshot pending. The simulation follows the committed demo.</p></div>
+<noscript>With locking, the first clerk pays $300. The second payment is refused because only $200 remains due.</noscript></div><figure class="device"><button type="button" class="enlarge" aria-label="Enlarge LedgerLift concurrency lab"><span>LedgerLift concurrency lab <b>⤢</b></span><img src="assets/work/ledgerlift-lab-1440.webp" srcset="assets/work/ledgerlift-lab-720.webp 720w, assets/work/ledgerlift-lab-1440.webp 1440w" sizes="(max-width: 700px) 92vw, 70vw" width="1440" height="960" alt="LedgerLift concurrency lab showing $600 paid without locking and $300 with locking" loading="lazy"></button></figure></div>
  <div class="reading">
  
  <section id="decision"><h2>The constraint</h2><p>In the legacy example, both clerks could read the same amount due and independently approve their payments.</p><h2>The decision</h2><p>I locked the invoice row before reading the paid total. The transaction covers the payment, status and audit row. A unique idempotency key handles a separate problem when a client retries the same request.</p>
