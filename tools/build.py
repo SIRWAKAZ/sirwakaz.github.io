@@ -191,7 +191,7 @@ def home():
         + chr(10) + '<script defer src="assets/gsap.min.js"></script><script defer src="assets/ScrollTrigger.min.js"></script><script defer src="home.js"></script>')}
 <body class="home" id="top"><a class="skip" href="#main">Skip to content</a>
 {header(True)}
-<div class="ticker" role="status" aria-label="Latest commit"><b id="repo">Taskline</b><span id="message">Bind drawer forms before rapid keyboard submissions</span><time id="stamp" datetime="2026-12-15T06:52:03+02:00">updated 15 Dec 2026</time></div>
+<div class="ticker" role="status" aria-label="Latest commit"><b id="repo">LedgerLift</b><span id="message">Redesign the invoice list with overview and breakdown panels, and test the pages</span><time id="stamp" datetime="2026-12-15T14:00:16+02:00">updated 15 Dec 2026</time></div>
 <main id="main">
 <section class="hero" aria-labelledby="name"><div class="wrap">
 <h1 id="name"><span class="line"><span>Prince</span></span> <span class="line"><span>Wakabikwa</span></span></h1>

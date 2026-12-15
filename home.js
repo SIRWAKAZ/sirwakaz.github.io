@@ -11,7 +11,7 @@ const visible = (el, cb, threshold = .35) => new IntersectionObserver(es => es.f
 {
   const repos = ['ledgerlift', 'lantern', 'tollgate', 'procura', 'tenancy', 'taskline', 'signalroom'];
   const names = {ledgerlift: 'LedgerLift', lantern: 'Lantern', tollgate: 'Tollgate', procura: 'Procura', tenancy: 'Tenancy', taskline: 'Taskline', signalroom: 'Signalroom'};
-  const stamp = $('#stamp'), key = 'sirwakaz-recent-v3';
+  const stamp = $('#stamp'), key = 'sirwakaz-recent-v4';
   let latest = {repo: $('#repo').textContent, date: stamp.dateTime, message: $('#message').textContent};
   const paint = () => {
     const s = Math.max(0, (Date.now() - Date.parse(latest.date)) / 1000);
@@ -23,7 +23,8 @@ const visible = (el, cb, threshold = .35) => new IntersectionObserver(es => es.f
   };
   const subject = text => {
     const line = text.split('\n')[0].trim();
-    if (/^(?:docs?|readme)\b/i.test(line)) return '';
+    // housekeeping (docs, READMEs, screenshots, tidy-ups) is real but says nothing about the work
+    if (/^(?:docs?|chore|style)\b|\b(?:readme|screenshots?|tidy|typo)\b/i.test(line)) return '';
     const t = line.replace(/^[\w-]+(?:\([^)]+\))?!?:\s*/, '');
     return t.charAt(0).toUpperCase() + t.slice(1);
   };
