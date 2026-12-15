@@ -99,3 +99,5 @@ html:not(.live) main{padding-bottom:27vw}
 .live .strip{scrollbar-width:none}
 .live .card:hover,.live .card:focus-visible{z-index:6!important}
 @media(max-width:700px){.live .strip{touch-action:auto}}
+.chip{transform:translateY(var(--fall,0px))}
+.chip:focus-visible,.chip[aria-pressed=true],.cta:focus-visible{opacity:1!important}

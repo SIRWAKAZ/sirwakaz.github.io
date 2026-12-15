@@ -106,8 +106,8 @@ const bodies=chips.map(el=>{
   let pickup=null, pointer=null, vx=0,vy=0, then;
   function grab(){
     cancelAnimationFrame(b.frame);
-    window.gsap?.killTweensOf(el,'x,y,rotation');
-    el.style.transform='';
+    window.gsap?.killTweensOf(el);
+    el.style.removeProperty('--fall');
     pickup={x:b.x,y:b.y};vx=vy=0;
     el.setAttribute('aria-pressed','true');
     $('#status').textContent=el.textContent+' picked up. Arrow keys move it. Space drops it.';
@@ -162,36 +162,68 @@ const bodies=chips.map(el=>{
 });
 
 // Coordinates follow the approved load and scroll frames. Interpolate in design units.
-let progress=0, trigger, intro, drift;
+let trigger, intro, drift;
 function layout(p){
-  progress=p;
   const mob=mobile.matches, w=mob?390:1440,h=mob?844:900;
   const mix=(a,b)=>a+(b-a)*p;
-  function pose(el,from,to){
-    const [x,y,width,height]=from.map((n,i)=>mix(n,to[i]));
+  function pose(el,from,to,mid){
+    // Shrink the two lines and separate them horizontally before joining their baselines.
+    const [x,y,width,height]=from.map((n,i)=>!mid?mix(n,to[i]):
+      p<.5?n+(mid[i]-n)*p*2:mid[i]+(to[i]-mid[i])*(2*p-1));
     Object.assign(el.style,{left:x/w*100+'%',top:y/h*100+'%',width:width/w*100+'%',height:height/h*100+'%'});
   }
   if(mob){
-    pose($('#first'),[19,181,221,86],[17,115,123,45]);
-    pose($('#last'),[19,276,350,87],[149,115,221,45]);
+    pose($('#first'),[19,181,221,86],[17,115,123,45],[17,150,123,45]);
+    pose($('#last'),[19,276,350,87],[149,115,221,45],[149,206,221,45]);
     pose($('.copy'),[17,381,360,87],[17,192,360,87]);
     pose($('.cta'),[17,488,172,46],[17,290,172,46]);
     pose($('.outline'),[-10,609,440,83],[-20,454,440,83]);
   }else{
-    pose($('#first'),[52,159,529,176],[48,161,224,90]);
-    pose($('#last'),[52,349,918,180],[294,161,420,90]);
-    pose($('.copy'),[49,550,925,95],[755,170,440,81]);
+    pose($('#first'),[52,159,529,176],[48,161,224,90],[48,161,224,90]);
+    pose($('#last'),[52,349,918,180],[294,161,420,90],[294,266,420,90]);
+    pose($('.copy'),[49,550,925,95],[755,170,440,81],[49,397,650,90]);
     $('.copy').style.fontSize=mix(2.52,1.28)+'vw';
     $('.copy p+p').style.fontSize=mix(1.86,1.34)+'vw';
-    pose($('.cta'),[48,657,218,58],[1183,184,218,58]);
+    pose($('.cta'),[48,657,218,58],[1183,184,218,58],[49,490,218,58]);
     pose($('.outline'),[300,667,1170,137],[-45,409,1520,148]);
+  }
+  // Crossfade the detail blocks across the change from stacked to horizontal.
+  if(!mob){
+    const q=clamp(0,(p-.26)/.18,1);
+    const alpha=Math.abs(q*2-1);
+    for(const el of [$('.copy'),$('.cta')]){
+      el.style.opacity=alpha;
+      if(q>=.5) {
+        el.style.left=(el.matches('.cta')?'82.15%':'52.43%');
+        el.style.top=(el.matches('.cta')?'20.44%':'18.89%');
+      }
+    }
+    if(q>=.5){
+      $('.copy').style.width='30.56%';
+      $('.copy').style.fontSize='1.28vw';
+      $('.copy p+p').style.fontSize='1.34vw';
+    }
   }
   const starts=mob?[[58,131],[302,133],[312,493],[253,561]]:[[866,207],[1237,235],[1159,415],[1199,602]];
   const ends=mob?[[56,395],[172,398],[302,318],[292,405]]:[[216,346],[532,337],[844,346],[1181,345]];
   chips.forEach((el,i)=>{
-    el.style.left=mix(starts[i][0],ends[i][0])/w*100+'%';
-    el.style.top=mix(starts[i][1],ends[i][1])/h*100+'%';
-    el.style.scale=mix(1,mob?.73:.87);
+    const travel=mob?p:clamp(0,(p-.25)/.75,1);
+    const home=starts[i],target=ends[i];
+    el.style.left=(home[0]+(target[0]-home[0])*travel)/w*100+'%';
+    el.style.top=(home[1]+(target[1]-home[1])*travel)/h*100+'%';
+    // Let the upper chips clear the title before they settle below it.
+    if(mob && i<2){
+      const t=clamp(0,(p-.22)/.34,1);
+      el.style.opacity=Math.abs(t*2-1);
+      el.style.top=(t<.5?home[1]-t*36:target[1]+(1-p)*180)/h*100+'%';
+    }
+    if(!mob){
+      const bend=[106,94,46,0][i]*Math.sin(Math.PI*travel);
+      el.style.top=(home[1]+(target[1]-home[1])*travel+bend)/h*100+'%';
+      if(i===0) el.style.left=(home[0]+(target[0]-home[0])*travel**1.6)/w*100+'%';
+      if(i===1) el.style.left=(home[0]+(target[0]-home[0])*travel**1.25)/w*100+'%';
+    }
+    el.style.scale=mix(1,mob ? .73 : .87);
   });
   strip.style.top=(mob?mix(79.5,57):mix(84,52.45))+'%';
   const start=mob?[[12,323,-3],[328,304,4],[650,304,6]]:[[-8,590,6.8],[415,610,0],[937,599,-6]];
@@ -212,13 +244,15 @@ function startScene(){
   root.classList.toggle('live',!!live);
   bodies.forEach(b=>b.reset());
   for(const el of [$('#first'),$('#last'),$('.copy'),$('.copy p+p'),$('.cta'),$('.outline'),strip,...chips,...cards])el.removeAttribute('style');
+  for(const el of document.querySelectorAll('h1 svg'))el.removeAttribute('style');
   if(!live)return;
   gsap.registerPlugin(ScrollTrigger);
   trigger=ScrollTrigger.create({trigger:'main',start:'top top',end:'bottom bottom',onUpdate:self=>layout(self.progress)});
   layout(trigger.progress);
-  if(!scrollY){
+  if(!scrollY && !scene.dataset.entered){
+    scene.dataset.entered='true';
     intro=gsap.timeline().from('h1 svg',{yPercent:37,opacity:0,duration:.65,stagger:.08,ease:'power4.out'})
-      .from(chips,{x:i=>[45,-22,12,30][i],y:()=>-Math.min(innerHeight*.34,320),rotation:26,duration:1.2,stagger:.075,ease:'bounce.out'},.13)
+      .fromTo(chips,{'--fall':'-34svh'},{'--fall':'0svh',duration:1.2,stagger:.075,ease:'bounce.out'},.13)
       .from(strip,{y:75,duration:.95,ease:'power3.out'},.3);
   }
   drift=gsap.to('.outline',{xPercent:-4,duration:5,repeat:-1,yoyo:true,ease:'sine.inOut'});
