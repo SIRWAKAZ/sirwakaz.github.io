@@ -5,31 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LedgerLift — Prince Wakabikwa</title>
 <meta name="description" content="I ported a deliberately flawed supplier ledger from .NET Framework and SQL Server to .NET 10 and PostgreSQL. Try the same two payments with and without a row lock.">
+<meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110B" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sirwakaz.github.io/ledgerlift.html">
 <meta property="og:title" content="LedgerLift — Prince Wakabikwa"><meta property="og:description" content="I ported a deliberately flawed supplier ledger from .NET Framework and SQL Server to .NET 10 and PostgreSQL. Try the same two payments with and without a row lock.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://sirwakaz.github.io/ledgerlift.html"><meta property="og:image" content="https://sirwakaz.github.io/assets/social.png">
-<link rel="icon" href="assets/mark.svg">
-<script>try{const t=localStorage.getItem('kinetic-theme');if(t==='dark'||t==='light') document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
-<link rel="stylesheet" href="portfolio.css">
-<script defer src="portfolio.js"></script></head>
-<body class="inside"><a class="skip" href="#case">Skip to content</a><div id="top"><header class="subhead">
-<a class="brand" href="index.html#top"><span class="sr">SIRWAKAZ</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6.390625 -147.0 878.796875 151.0" preserveAspectRatio="none" overflow="visible"><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="5" d="M6.39 -43.95C6.8 -32.38 8.19 -26.58 11.8 -19.39C19.39 -4.19 34.8 4 55.39 4C85.19 4 103.19 -13.59 103.19 -42.55C103.19 -63.91 94.39 -74.89 72.39 -81.47L43.59 -90.06C34.59 -92.86 31.19 -96.84 31.19 -105.03C31.19 -115.81 38.98 -122.39 52.19 -122.39C66.8 -122.39 73.98 -115.81 75.8 -100.64L99.39 -100.64C97.59 -130.59 81.19 -147 52.98 -147C24.98 -147 8.19 -130.19 8.19 -102.03C8.19 -89.66 11.59 -80.08 18.19 -73.48C23.19 -68.3 30.59 -64.91 45.59 -60.72L58.19 -57.12C74.8 -52.33 79.59 -48.34 79.59 -38.95C79.59 -27.17 70.98 -20.59 55.8 -20.59C39.19 -20.59 30.98 -28.17 29.98 -43.95ZM144.98 -144L120.39 -144L120.39 0L144.98 0ZM169.39 0L193.39 0L193.39 -56L218.8 -56C235.39 -55.59 238.19 -51.39 237.98 -28.8C238.19 -15.19 238.8 -8.19 240.8 0L267.98 0L267.98 -3.8C263.8 -5.8 262.98 -8.98 262.8 -21.59C262.98 -55.19 260.98 -61.8 247.8 -68.8C259.8 -74.8 265.98 -86.25 265.98 -103.03C265.98 -128 251.39 -144 228.8 -144L169.39 -144ZM193.39 -80.39L193.39 -119.39L224.19 -119.39C235.39 -119.39 241.39 -112.52 241.39 -99.8C241.39 -86.45 235.39 -80.39 222.39 -80.39ZM311.98 0L334.8 0L339.8 -28.47C342.39 -43.52 346.98 -73 353.19 -113.31C357.8 -80.81 359.59 -69.98 371.59 0L395.19 0L428.39 -144L403.39 -144C389.98 -73.59 386.8 -55.95 383.98 -37.48C380.98 -58.95 379.39 -68.78 366.39 -144L340.19 -144C331.19 -88.05 327.19 -62.77 323.8 -37.48C321.19 -57.34 318.8 -70.8 304.8 -144L278.59 -144ZM469.39 -30L512.8 -30L520.39 0L547.19 0L505.59 -144L477.19 -144L435.19 0L461.19 0ZM491.19 -112.19L505.98 -54.59L475.98 -54.59ZM589.8 -48.72L601.19 -63.17L637.8 0L669.39 0L618.59 -85.03L666.59 -144L634.8 -144L589.8 -85.44L589.8 -144L565.19 -144L565.19 0L589.8 0ZM707.39 -30L750.8 -30L758.39 0L785.19 0L743.59 -144L715.19 -144L673.19 0L699.19 0ZM729.19 -112.19L743.98 -54.59L713.98 -54.59ZM885.19 -25.39L822.98 -25.39L884.8 -120.39L884.8 -144L794.59 -144L794.59 -118.59L853.98 -118.59L792.98 -25.39L792.98 0L885.19 0ZM889 0"/></svg></a>
-<nav id="nav" aria-label="Primary">
-<a href="index.html#story">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
-</nav>
-<button class="jump" hidden aria-label="Ctrl K — Jump to a project or section">Ctrl K</button><div class="clock">Harare <time id="clock">CAT</time><span> CAT</span></div>
-<button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode" hidden>
-<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg>
-</button>
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><svg width="27" height="20" viewBox="0 0 27 20" stroke="currentColor" stroke-width="2"><path d="M0 3h27M0 10h27M0 17h27"/></svg></button>
-</header>
-</div><main id="case" class="case" style="--tint:#ffc531;--deep:#423112">
- <div class="wrap lead"><a class="back" href="index.html#story">← All work</a>
- <h1>LedgerLift</h1><p class="reference">Fix · C# · .NET 10 · ASP.NET Core · PostgreSQL · Dapper</p><h2>Can two clerks overpay one invoice?</h2><p>I ported a deliberately flawed supplier ledger from .NET Framework and SQL Server to .NET 10 and PostgreSQL. Try the same two payments with and without a row lock.</p>
- <div class="anchors"><a href="#decision">Decision ↓</a><a href="#source">Code ↓</a><a href="#test">Test ↓</a></div></div>
- <div class="showcase"><div class="lab" role="group" aria-label="LedgerLift payment simulation">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sirwakaz.github.io/ledgerlift.html">
+<meta property="og:image" content="https://sirwakaz.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('kinetic-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body class="inside" id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html" aria-label="SIRWAKAZ, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6.390625 -147.0 878.796875 151.0" overflow="visible"><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="5" d="M6.39 -43.95C6.8 -32.38 8.19 -26.58 11.8 -19.39C19.39 -4.19 34.8 4 55.39 4C85.19 4 103.19 -13.59 103.19 -42.55C103.19 -63.91 94.39 -74.89 72.39 -81.47L43.59 -90.06C34.59 -92.86 31.19 -96.84 31.19 -105.03C31.19 -115.81 38.98 -122.39 52.19 -122.39C66.8 -122.39 73.98 -115.81 75.8 -100.64L99.39 -100.64C97.59 -130.59 81.19 -147 52.98 -147C24.98 -147 8.19 -130.19 8.19 -102.03C8.19 -89.66 11.59 -80.08 18.19 -73.48C23.19 -68.3 30.59 -64.91 45.59 -60.72L58.19 -57.12C74.8 -52.33 79.59 -48.34 79.59 -38.95C79.59 -27.17 70.98 -20.59 55.8 -20.59C39.19 -20.59 30.98 -28.17 29.98 -43.95ZM144.98 -144L120.39 -144L120.39 0L144.98 0ZM169.39 0L193.39 0L193.39 -56L218.8 -56C235.39 -55.59 238.19 -51.39 237.98 -28.8C238.19 -15.19 238.8 -8.19 240.8 0L267.98 0L267.98 -3.8C263.8 -5.8 262.98 -8.98 262.8 -21.59C262.98 -55.19 260.98 -61.8 247.8 -68.8C259.8 -74.8 265.98 -86.25 265.98 -103.03C265.98 -128 251.39 -144 228.8 -144L169.39 -144ZM193.39 -80.39L193.39 -119.39L224.19 -119.39C235.39 -119.39 241.39 -112.52 241.39 -99.8C241.39 -86.45 235.39 -80.39 222.39 -80.39ZM311.98 0L334.8 0L339.8 -28.47C342.39 -43.52 346.98 -73 353.19 -113.31C357.8 -80.81 359.59 -69.98 371.59 0L395.19 0L428.39 -144L403.39 -144C389.98 -73.59 386.8 -55.95 383.98 -37.48C380.98 -58.95 379.39 -68.78 366.39 -144L340.19 -144C331.19 -88.05 327.19 -62.77 323.8 -37.48C321.19 -57.34 318.8 -70.8 304.8 -144L278.59 -144ZM469.39 -30L512.8 -30L520.39 0L547.19 0L505.59 -144L477.19 -144L435.19 0L461.19 0ZM491.19 -112.19L505.98 -54.59L475.98 -54.59ZM589.8 -48.72L601.19 -63.17L637.8 0L669.39 0L618.59 -85.03L666.59 -144L634.8 -144L589.8 -85.44L589.8 -144L565.19 -144L565.19 0L589.8 0ZM707.39 -30L750.8 -30L758.39 0L785.19 0L743.59 -144L715.19 -144L673.19 0L699.19 0ZM729.19 -112.19L743.98 -54.59L713.98 -54.59ZM885.19 -25.39L822.98 -25.39L884.8 -120.39L884.8 -144L794.59 -144L794.59 -118.59L853.98 -118.59L792.98 -25.39L792.98 0L885.19 0ZM889 0"/></svg></a>
+<nav id="nav" class="nav" aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="cv.pdf">CV</a><a href="#contact">Contact</a></nav>
+<button class="jump" hidden aria-label="Ctrl K: search projects and sections">Ctrl K</button>
+<div class="clock"><span class="dot" aria-hidden="true"></span><span><span class="city">Harare </span><time class="harare">CAT</time><span class="long"> · Available now</span></span></div>
+<button id="theme" class="iconbtn" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+<button id="menu" class="iconbtn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20"/></svg></button>
+</div></header>
+<main id="main">
+<div class="wrap case-hero">
+<div><a class="back" href="index.html#work-ledgerlift">← All work</a>
+<h1>LedgerLift</h1>
+<h2>Can two clerks overpay one invoice?</h2>
+<p>I ported a deliberately flawed supplier ledger from .NET Framework and SQL Server to .NET 10 and PostgreSQL. Try the same two payments with and without a row lock.</p>
+<p class="kind">Fix · C# · .NET 10 · ASP.NET Core · PostgreSQL · Dapper</p>
+
+<div class="anchors"><a href="#decision">Decision</a><a href="#source">Code</a><a href="#test">Test</a></div></div>
+<figure class="visual"><button type="button" data-full="assets/slides/ledgerlift-1440.webp"><span class="sr">Enlarge screenshot. </span><div class="frame"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>ledgerlift · concurrency lab</span></div>
+<img src="assets/slides/ledgerlift-1440.webp" srcset="assets/slides/ledgerlift-720.webp 720w, assets/slides/ledgerlift-1440.webp 1440w" sizes="(min-width: 1024px) 56vw, 92vw" width="1440" height="900" alt="LedgerLift: Second payment refused"></div></button>
+<figcaption>Second payment refused. Select to enlarge.</figcaption></figure>
+</div>
+<section class="demo" id="demo" aria-label="Try it"><div class="wrap"><div class="lab" role="group" aria-label="LedgerLift payment simulation">
 <div class="labtop"><strong>Invoice · $500</strong><span>Simulation</span></div>
 <div class="controls" hidden><div class="modes"><button aria-pressed="true">Lock off</button><button aria-pressed="false">Lock on</button></div><button class="step">Step through</button></div>
 <div class="lanes"><div>Clerk A <i></i><span>Paid $300</span></div><div>Clerk B <i></i><span>Paid $300</span></div></div>
@@ -37,21 +48,21 @@
 <div class="outcome" role="status"><strong>$600</strong><span>$100 overpaid</span></div>
 <p class="reason">In this example, both clerks read $500 due before either writes.</p>
 <div class="labfoot"><button class="run" hidden>Replay with lock</button><a href="ledgerlift.html#test">See the test ↗</a></div>
-<noscript>With locking, the first clerk pays $300. The second payment is refused because only $200 remains due.</noscript></div><figure class="device"><button type="button" class="enlarge" data-full="assets/work/ledgerlift-context.webp" aria-label="Enlarge LedgerLift · Second payment refused"><span>LedgerLift · Second payment refused <b>⤢</b></span><img src="assets/work/ledgerlift-detail.webp" width="350" height="196" alt="LedgerLift · Second payment refused" loading="lazy"></button></figure></div>
- <div class="reading">
+<noscript>With locking, the first clerk pays $300. The second payment is refused because only $200 remains due.</noscript></div></div></section>
+<div class="wrap reading">
  
  <section id="decision"><h2>The constraint</h2><p>In the legacy example, both clerks could read the same amount due and independently approve their payments.</p><h2>The decision</h2><p>I locked the invoice row before reading the paid total. The transaction covers the payment, status and audit row. A unique idempotency key handles a separate problem when a client retries the same request.</p>
  <div class="compare"><div><h3>Before</h3>Both clerks see $500 due. Two $300 payments leave a $100 overpayment.</div><div><h3>After</h3>One clerk waits. After the first $300 posts, the second sees only $200 due and cannot pay $300.</div></div>
  <p>Payments for one invoice may wait for each other. A lock alone cannot identify two retries of the same request.</p><details id="record"><summary>Change note · change-note-001</summary><p> 1. Double payment under concurrency (bd97bbf)</p><p>Before. The ported legacy logic read the paid total, decided, then inserted, all without a lock. Two requests at the same moment both saw the old balance and both paid. It also checked for an existing Idempotency-Key with a plain SELECT, which two identical retries could both pass.</p><p>After.</p><p>- PaymentService.PayAsync runs in one transaction and starts with SELECT … FROM invoices WHERE id = @id FOR UPDATE. A second payment for the same invoice waits there until the first commits, then reads the true balance.</p><p>- The payment, the invoice status update and the audit row are written in that same transaction.</p><p>- Migration 002 adds a unique index on payments.idempotency_key. If the same key races in on a different invoice (which the row lock does not serialise), the second insert fails with a unique violation. That failure is answered as a replay of the first payment, never a second charge.</p><p>- Migration 002 first checks for existing duplicate keys and refuses to run if it finds any, rather than failing halfway.</p></details></section>
- <section id="source"><h2>Transactional payments</h2><p class="reference">Source · ledgerlift / e95bd76</p><div class="snippet"><div>src/LedgerLift.Web/Data/PaymentService.cs · L45–50</div><pre tabindex="0"><code>// FOR UPDATE: a second payment for the same invoice waits here until this transaction ends.
+ <section id="source"><h2>Transactional payments</h2><p class="ref">Source · ledgerlift / e95bd76</p><div class="walk"><div class="steps-col"><div class="say" data-lines="45-46"><b>Say why the lock is there</b>The comment states the rule: a second payment for the same invoice waits until this transaction ends.</div><div class="say" data-lines="47-48"><b>Lock before reading</b>SELECT … FOR UPDATE locks the invoice row inside the transaction, so the balance read next is the true one.</div><div class="say" data-lines="49-49"><b>Fail clearly</b>A missing invoice returns a named outcome instead of throwing.</div><div class="say" data-lines="50-50"><b>Leave a trace</b>The lab records the moment the lock is acquired, which is what the timeline on the lab page shows.</div></div><div class="code"><div class="snippet"><div class="file">src/LedgerLift.Web/Data/PaymentService.cs · L45–50</div><div class="scroller"><pre tabindex="0" data-start="45" aria-label="Code excerpt, src/LedgerLift.Web/Data/PaymentService.cs · L45–50"><code>// FOR UPDATE: a second payment for the same invoice waits here until this transaction ends.
 // When it continues, its next statement sees the committed payment, so it reads the true balance.
 var invoice = await conn.QuerySingleOrDefaultAsync&lt;InvoiceHead&gt;(
     &quot;SELECT amount, currency FROM invoices WHERE id = @InvoiceId FOR UPDATE&quot;, new { r.InvoiceId }, tx);
 if (invoice is null) return new PaymentOutcome(PaymentOutcomeKind.InvoiceNotFound);
-await trace(&quot;row lock acquired&quot;);</code></pre></div></section>
+await trace(&quot;row lock acquired&quot;);</code></pre></div></div></div></div></section>
  <section id="test"><h2>What the test checks</h2><p>Twenty simultaneous USD 10 payments on USD 100 must yield ten successes and ten conflicts. Twenty retries with one key create one payment.</p>
  <p>The replay uses two clerks and a $500 invoice. The integration test below uses a different fixture and checks the exact database total.</p>
- <div class="snippet"><div>tests/LedgerLift.Tests/Integration/ConcurrencyTests.cs · L25–42</div><pre tabindex="0"><code>public async Task Twenty_parallel_payments_never_exceed_the_invoice_amount()
+ <div class="snippet"><div class="file">tests/LedgerLift.Tests/Integration/ConcurrencyTests.cs · L25–42</div><div class="scroller"><pre tabindex="0" data-start="25" aria-label="Code excerpt, tests/LedgerLift.Tests/Integration/ConcurrencyTests.cs · L25–42"><code>public async Task Twenty_parallel_payments_never_exceed_the_invoice_amount()
 {
     // USD 100.00 invoice, twenty payments of USD 10.00 at the same moment: exactly ten may succeed.
     var id = await f.CreateInvoiceAsync(100.00m);
@@ -68,13 +79,27 @@ await trace(&quot;row lock acquired&quot;);</code></pre></div></section>
     Assert.Equal(10, created);
     Assert.Equal(10, refused);   // clean 409s, not 500s
     Assert.Equal(&quot;paid&quot;, await conn.ExecuteScalarAsync&lt;string&gt;(&quot;SELECT status FROM invoices WHERE id = @id&quot;, new { id }));
-}</code></pre></div>
- <p class="provenance">Committed excerpts from ledgerlift · e95bd76. <a href="#record">Read the decision ↑</a></p></section>
+}</code></pre></div></div>
+ <p class="provenance">Committed excerpts from ledgerlift · e95bd76. <a href="#record">Read the decision</a></p></section>
  
- </div><a class="next" href="tollgate.html"><span>Next project</span><strong>Tollgate ↗</strong></a></main><footer id="contact"><div class="wrap"><div class="eyebrow">Harare, Zimbabwe · Available for full-time work</div>
-<h2>Get in touch.</h2>
-<a class="email" href="mailto:princewakaz001@gmail.com">princewakaz001@gmail.com ↗</a>
-<div class="contacts"><a href="tel:+263782313279">+263 782 313 279</a><a href="tel:+263719898893">+263 719 898 893</a><a href="https://github.com/SIRWAKAZ">GitHub ↗</a><a href="https://linkedin.com/in/prince-wakabikwa">LinkedIn ↗</a><a id="cv" hidden href="cv.pdf">Download CV ↓</a><a href="#top">Back to top ↑</a></div>
-<div class="sign"><strong>SIRWAKAZ</strong><small>Built with AI assistance; I reviewed, tested and can explain every change.</small></div></div></footer>
+ </div>
+<a class="next" href="lantern.html"><span>Next project</span><strong>Lantern →</strong></a>
+<section class="hire" id="contact" aria-labelledby="hire-title"><div class="wrap">
+<h2 class="title" id="hire-title">Hiring for payments or .NET work? I’m available now.</h2>
+<p>I’m in Harare and can start full-time straight away. The quickest way to reach me is email.</p>
+<div class="btns"><a class="btn primary magnetic" href="mailto:princewakaz001@gmail.com">Email me</a><button class="btn" type="button" data-copy="princewakaz001@gmail.com" hidden><span>Copy email</span></button><a class="btn" href="cv.pdf" download>Download CV ↓</a></div>
+<div class="contacts"><a href="tel:+263782313279">+263 782 313 279</a><a href="tel:+263719898893">+263 719 898 893</a><a href="https://github.com/SIRWAKAZ">GitHub</a><a href="https://linkedin.com/in/prince-wakabikwa">LinkedIn</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<span><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:8px"></span>Harare <time class="harare">CAT</time> · Available now</span>
+<span>Built with AI assistance; I reviewed, tested and can explain every change.</span>
+<a href="#top">Back to top ↑</a>
+</div></footer>
+<span class="sr" id="status" role="status"></span>
 <dialog id="zoom" aria-label="Project screenshot"><button aria-label="Close preview">×</button><img alt=""></dialog>
-<dialog id="palette" aria-label="Jump to"><div><input type="search" aria-label="Find a project or section" placeholder="Find a project or section"><button aria-label="Close search">×</button></div><div class="results"><a href="index.html">Home<span>↗</span></a><a href="index.html#story">Featured work<span>↗</span></a><a href="index.html#gallery">Project gallery<span>↗</span></a><a href="index.html#method">How I work<span>↗</span></a><a href="index.html#evidence">Skills and evidence<span>↗</span></a><a href="index.html#about">Experience and education<span>↗</span></a><a href="#contact">Contact<span>↗</span></a><a href="lantern.html">Lantern<span>↗</span></a><a href="ledgerlift.html">LedgerLift<span>↗</span></a><a href="tollgate.html">Tollgate<span>↗</span></a><a href="procura.html">Procura<span>↗</span></a><a href="tenancy.html">Tenancy<span>↗</span></a><a href="taskline.html">Taskline<span>↗</span></a><a href="signalroom.html">Signalroom<span>↗</span></a><p hidden>No matches. Try a project name.</p></div></dialog></body></html>
+<dialog id="palette" aria-label="Jump to"><div><input type="search" aria-label="Find a project or section" placeholder="Find a project or section"><button aria-label="Close search">×</button></div><div class="results">
+<a href="index.html">Home<span>↗</span></a><a href="index.html#work">All work<span>↗</span></a><a href="index.html#method">How I work<span>↗</span></a><a href="index.html#evidence">Skills and evidence<span>↗</span></a><a href="index.html#about">Experience and education<span>↗</span></a><a href="cv.pdf">CV (PDF)<span>↗</span></a>
+<a href="ledgerlift.html">LedgerLift<span>↗</span></a><a href="lantern.html">Lantern<span>↗</span></a><a href="tollgate.html">Tollgate<span>↗</span></a><a href="procura.html">Procura<span>↗</span></a><a href="tenancy.html">Tenancy<span>↗</span></a><a href="taskline.html">Taskline<span>↗</span></a><a href="signalroom.html">Signalroom<span>↗</span></a><p hidden>No matches. Try a project name.</p></div></dialog>
+</body>
+</html>
