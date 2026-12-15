@@ -94,3 +94,8 @@ dialog button{font-size:30px;display:block;margin-left:auto;width:52px;height:44
 html:not(.live) main{padding-bottom:27vw}
 @media(max-width:700px){html:not(.live) main{padding-bottom:61vw}html:not(.live) .strip{overflow:auto;scrollbar-width:thin;padding-top:4vw}html:not(.live) .card:nth-child(n){top:6%;transform:none;left:3%}html:not(.live) .card:nth-child(2){left:89%}html:not(.live) .card:nth-child(3){left:171%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:701px){#menu{display:none}}
+.live .scene:after{display:none}
+.live .strip{scrollbar-width:none}
+.live .card:hover,.live .card:focus-visible{z-index:6!important}
+@media(max-width:700px){.live .strip{touch-action:auto}}
