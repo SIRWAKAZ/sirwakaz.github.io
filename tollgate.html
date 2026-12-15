@@ -27,15 +27,15 @@
 </header>
 </div><main id="case" class="case" style="--tint:#b9adff;--deep:#332770">
  <div class="wrap lead"><a class="back" href="index.html#story">← All work</a>
- <div class="eyebrow">Run · Python · FastAPI · PostgreSQL · psycopg · pytest</div><h1>Tollgate</h1><h2>Handle a refund that arrives first.</h2><p>A payment provider sends a refund before the success notice. Tollgate records the signed event, parks the refund and retries it after the payment arrives.</p>
+ <h1>Tollgate</h1><p class="reference">Run · Python · FastAPI · PostgreSQL · psycopg · pytest</p><h2>Handle a refund that arrives first.</h2><p>A payment provider sends a refund before the success notice. Tollgate records the signed event, parks the refund and retries it after the payment arrives.</p>
  <div class="anchors"><a href="#decision">Decision ↓</a><a href="#source">Code ↓</a><a href="#test">Test ↓</a></div></div>
- <div class="showcase"><figure class="device" style="--tint:#b9adff;--deep:#332770"><button type="button" class="enlarge" aria-label="Enlarge Tollgate event stream"><span>Tollgate event stream <b>⤢</b></span><img src="assets/tollgate.webp" width="1440" height="940" alt="Tollgate event stream" loading="eager"></button></figure></div>
+ <div class="showcase"><figure class="device" style="--tint:#b9adff;--deep:#332770"><button type="button" class="enlarge" data-full="assets/work/tollgate-context.webp" aria-label="Enlarge Tollgate · Refund retry"><span>Tollgate · Refund retry <b>⤢</b></span><img src="assets/work/tollgate-detail.webp" width="343" height="174" alt="Tollgate · Refund retry" loading="lazy"></button></figure></div>
  <div class="reading">
  
  <section id="decision"><h2>The constraint</h2><p>A gateway can acknowledge a notification and crash before scheduling the work. Waiting for the entire operation also gives a provider a reason to retry. This demo uses fictional events and moves no money.</p><h2>The decision</h2><p>The gateway saves the event identity and its outbox job in one transaction. A worker applies the change and records each attempt. A failed handler rolls back its changes before the worker schedules a retry.</p>
  <div class="compare"><div><h3>Failure to prevent</h3>A crash between saving an event and scheduling its job can leave a notification stranded.</div><div><h3>Expected behaviour</h3>The event and job commit together. Support can follow parked, retried and completed work in the event history.</div></div>
  <p>A successful acknowledgement means the event is durable. The worker can still need another attempt.</p><details id="record"><summary>Architecture decision · 0001-outbox</summary><p> 1 · Commit before acknowledging</p><p>Context A slow processor invites delivery retries. A crash between storage and scheduling can lose work.</p><p>Decision Commit an immutable event identity and a job together. Let the worker change the payment, job and history in one transaction.</p><p>Alternatives Inline processing delays the response. A separate broker introduces a second write and more infrastructure.</p><p>Consequences Acknowledgement means durable receipt. Operators must monitor the queue. A future external side effect needs its own idempotency key.</p></details></section>
- <section id="source"><div class="eyebrow">Source · tollgate / 10a6ae4</div><h2>Python event processing</h2><div class="snippet"><div>app/worker.py · L73–78</div><pre tabindex="0"><code>try:
+ <section id="source"><h2>Python event processing</h2><p class="reference">Source · tollgate / 10a6ae4</p><div class="snippet"><div>app/worker.py · L73–78</div><pre tabindex="0"><code>try:
     with conn.transaction():
         state = handler(conn, job)
 except Exception as exc:

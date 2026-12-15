@@ -7,7 +7,7 @@
   zoom.onclick = e => { if(e.target === zoom) zoom.close() };
   all('.enlarge').forEach(button => button.onclick = () => {
     const thumb=button.querySelector('img'), full=zoom.querySelector('img');
-    full.src=thumb.src;
+    full.src=button.dataset.full || thumb.src;
     full.alt=thumb.alt;
     zoom.showModal();
   });
@@ -85,17 +85,32 @@
     t.style.setProperty('--y',(e.clientY-r.top)+'px');
   });
 
-  const chapters=all('.chapter'),tabs=all('.rail a');
-  if(chapters.length){
-    function chapter(){
-      let active=0;
-      chapters.forEach((a,i)=>{if(a.getBoundingClientRect().top<innerHeight*.5)active=i});
-      tabs.forEach((a,i)=>{
-        a.classList.toggle('selected',active===i);
-        if(i===active)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');
-      });
+  const sections=all('.home main > section:not(.printonly),.home footer');
+  function blendSections(){
+    for(const section of sections){
+      const y=section.getBoundingClientRect().top;
+      const visible=Math.max(0,1-Math.abs(2*y/innerHeight-1));
+      const depth=Math.min(56,innerWidth*.05)*visible;
+      section.style.setProperty('--blend',depth.toFixed(1)+'px');
     }
-    chapter();addEventListener('scroll',chapter,{passive:true});
+  }
+  if(sections.length){
+    blendSections();
+    addEventListener('scroll',blendSections,{passive:true});
+    addEventListener('resize',blendSections);
+  }
+
+  const progress=find('.progress');
+  if(progress){
+    const chapters=find('.chapters');
+    function trackReading(){
+      const box=chapters.getBoundingClientRect();
+      const fraction=(innerHeight*.5-box.top)/box.height;
+      progress.style.setProperty('--read',Math.min(1,Math.max(0,fraction)));
+    }
+    trackReading();
+    addEventListener('scroll',trackReading,{passive:true});
+    addEventListener('resize',trackReading);
   }
   if(window.gsap&&window.ScrollTrigger){
     const mm=gsap.matchMedia();
@@ -109,7 +124,6 @@
       }
     });
     mm.add('(min-width:901px) and (prefers-reduced-motion:no-preference)',()=>{
-      all('.stage .device').forEach(d=>gsap.fromTo(d,{yPercent:6,rotation:1.7},{yPercent:-6,rotation:-1,scrollTrigger:{trigger:d.closest('.chapter'),scrub:true,start:'top bottom',end:'bottom top'}}));
       for(const el of all('.chapter .pill')){
         el.onpointermove=e=>{
           if(motion.matches||e.pointerType==='touch')return;

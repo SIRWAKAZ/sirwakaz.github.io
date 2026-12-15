@@ -1,7 +1,6 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
-const mobile = matchMedia('(max-width:700px)');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const systemDark = matchMedia('(prefers-color-scheme:dark)');
 const theme = $('#theme'), menu = $('#menu'), nav = $('#nav');
@@ -36,48 +35,58 @@ tick();setInterval(tick,1000);
 
 if($('.scene')){
 const projects=['Lantern','LedgerLift','Tollgate','Procura','Tenancy','Taskline','Signalroom'];
-const cacheKey='sirwakaz-recent-v1';
-const saved={repo:'Taskline',hash:'c88834b',date:'2026-12-15T06:52:58+02:00',message:$('#message').textContent};
-function paintCommit(item,source){
-  const d=new Date(item.date);
-  const date=dateFmt.format(d), time=clockFmt.format(d).slice(0,5);
-  $('#stamp').textContent=mobile.matches?time+' CAT':source+' · '+date+' '+time+' CAT';
-  $('#repo').textContent=item.repo;
-  $('#hash').textContent=item.hash.slice(0,7);
-  $('#message').textContent=item.message;
-  $('.ticker').title=[source,date,time+' CAT',item.repo,item.hash,item.message].join(' · ');
+const cacheKey='sirwakaz-recent-v2';
+const saved={repo:'Taskline',date:$('#stamp').dateTime,message:$('#message').textContent};
+let latest=saved;
+function paintCommit(){
+  const seconds=Math.max(0,(Date.now()-Date.parse(latest.date))/1000);
+  const unit=seconds>=86400?'day':seconds>=3600?'hour':'minute';
+  const count=Math.floor(seconds/({day:86400,hour:3600,minute:60}[unit]));
+  const stamp=$('#stamp');
+  stamp.textContent='updated '+(count?count+' '+unit+(count===1?'':'s')+' ago':'just now');
+  stamp.dateTime=latest.date;
+  stamp.title=dateFmt.format(new Date(latest.date))+' · '+clockFmt.format(new Date(latest.date))+' CAT';
+  $('#repo').textContent=latest.repo;
+  $('#message').textContent=latest.message;
 }
-let latest=saved, originLabel='Saved';
-mobile.addEventListener('change',()=>paintCommit(latest,originLabel));
+function subject(text){
+  const line=text.split('\n')[0].trim();
+  if(/^(?:docs?|documentation|readme|document|update (?:the )?(?:readme|docs))\b/i.test(line))return '';
+  const title=line.replace(/^[\w-]+(?:\([^)]+\))?!?:\s*/,'');
+  return title.charAt(0).toUpperCase()+title.slice(1);
+}
 async function refreshFeed(){
   let cache;
   try {cache=JSON.parse(localStorage.getItem(cacheKey))} catch {}
-  if(cache && projects.includes(cache.item?.repo) && typeof cache.item.hash==='string' && Date.parse(cache.item.date)){
-    latest=cache.item;originLabel='Cached';
+  if(projects.includes(cache?.item?.repo) && typeof cache.item.message==='string' && Date.parse(cache.item.date)>=Date.parse(latest.date)){
+    latest=cache.item;
   }
-  paintCommit(latest,originLabel);
-  if(!navigator.onLine || Date.now()-cache?.checked<900000) return;
+  paintCommit();
+  if(!navigator.onLine || Date.now()-cache?.checked<900000)return;
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),7000);
   const results=await Promise.allSettled(projects.map(async repo=>{
-    const url='https://api.github.com/repos/SIRWAKAZ/'+repo.toLowerCase()+'/commits?per_page=1';
+    const url='https://api.github.com/repos/SIRWAKAZ/'+repo.toLowerCase()+'/commits?per_page=10';
     const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
     if(!response.ok) throw Error('Feed unavailable');
-    const [head]=await response.json();
-    return {repo,hash:head.sha,date:head.commit.committer.date,message:head.commit.message.split('\n')[0]};
+    const history=await response.json();
+    return history.map(({commit})=>({repo,date:commit.committer.date,message:subject(commit.message)}))
+      .filter(item=>item.message && Number.isFinite(Date.parse(item.date)));
   }));
   clearTimeout(timer);
-  const commits=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
-  const fresh=commits.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
-  if(fresh && (commits.length===projects.length || Date.parse(fresh.date)>=Date.parse(latest.date))){
-    latest=fresh;originLabel='GitHub';
-    paintCommit(latest,originLabel);
+  for(const result of results){
+    if(result.status!=='fulfilled')continue;
+    for(const item of result.value){
+      if(Date.parse(item.date)>Date.parse(latest.date))latest=item;
+    }
   }
+  paintCommit();
   try {localStorage.setItem(cacheKey,JSON.stringify({item:latest,checked:Date.now()}))} catch {}
 }
 refreshFeed();
+setInterval(paintCommit,60000);
 setInterval(()=>{if(!document.hidden)refreshFeed()}, 15*60*1000);
 
-const scene=$('.scene'), strip=$('.strip'), cards=[...document.querySelectorAll('.card')];
+const scene=$('.scene'), cards=[...document.querySelectorAll('.card')];
 const chips=[...document.querySelectorAll('.chip')];
 const clamp=(a,x,b)=>Math.max(a,Math.min(x,b));
 const dialog=$('#zoom');
@@ -99,16 +108,26 @@ const bodies=chips.map(el=>{
   function move(x,y){
     const r=el.getBoundingClientRect(),s=scene.getBoundingClientRect();
     const cx=(r.left+r.right)/2-s.left-b.x,cy=(r.top+r.bottom)/2-s.top-b.y;
+    const previousX=b.x,previousY=b.y;
     b.x=clamp(r.width/2+5-cx,x,s.width-r.width/2-5-cx);
     b.y=clamp($('.ticker').getBoundingClientRect().bottom-s.top+r.height/2+5-cy,y,s.height-r.height/2-5-cy);
+    // Keep the rotated chip and its idle travel clear of the reading area.
+    for(const target of document.querySelectorAll('#first,#last,.copy,.cta,.strip')){
+      const box=target.getBoundingClientRect();
+      const left=box.left-s.left-r.width/2-8, right=box.right-s.left+r.width/2+8;
+      const top=box.top-s.top-r.height/2-8, bottom=box.bottom-s.top+r.height/2+8;
+      if(cx+b.x>left && cx+b.x<right && cy+b.y>top && cy+b.y<bottom){
+        b.x=previousX;b.y=previousY;
+        break;
+      }
+    }
     el.style.translate='calc(-50% + '+b.x+'px) calc(-50% + '+b.y+'px)';
   }
   b.reset=()=>{cancelAnimationFrame(b.frame);b.x=b.y=0;el.style.translate='';};
   let pickup=null, pointer=null, vx=0,vy=0, then;
   function grab(){
     cancelAnimationFrame(b.frame);
-    window.gsap?.killTweensOf(el);
-    el.style.removeProperty('--fall');
+
     pickup={x:b.x,y:b.y};vx=vy=0;
     el.setAttribute('aria-pressed','true');
     $('#status').textContent=el.textContent+' picked up. Arrow keys move it. Space drops it.';
@@ -162,109 +181,8 @@ const bodies=chips.map(el=>{
   return b;
 });
 
-// Coordinates follow the approved load and scroll frames. Interpolate in design units.
-let trigger, intro, drift;
-function layout(p){
-  const mob=mobile.matches, w=mob?390:1440,h=mob?844:900;
-  const mix=(a,b)=>a+(b-a)*p;
-  function pose(el,from,to,mid){
-    // Shrink the two lines and separate them horizontally before joining their baselines.
-    const [x,y,width,height]=from.map((n,i)=>!mid?mix(n,to[i]):
-      p<.5?n+(mid[i]-n)*p*2:mid[i]+(to[i]-mid[i])*(2*p-1));
-    Object.assign(el.style,{left:x/w*100+'%',top:y/h*100+'%',width:width/w*100+'%',height:height/h*100+'%'});
-  }
-  if(mob){
-    pose($('#first'),[19,181,221,86],[17,115,123,45],[17,150,123,45]);
-    pose($('#last'),[19,276,350,87],[149,115,221,45],[149,206,221,45]);
-    pose($('.copy'),[17,381,360,87],[17,192,360,87]);
-    pose($('.cta'),[17,488,172,46],[17,290,172,46]);
-    pose($('.outline'),[-10,609,440,83],[-20,454,440,83]);
-  }else{
-    pose($('#first'),[52,159,529,176],[48,161,224,90],[48,161,224,90]);
-    pose($('#last'),[52,349,918,180],[294,161,420,90],[294,266,420,90]);
-    pose($('.copy'),[49,550,925,95],[755,170,440,81],[49,397,650,90]);
-    $('.copy').style.fontSize=mix(2.52,1.28)+'vw';
-    $('.copy p+p').style.fontSize=mix(1.86,1.34)+'vw';
-    pose($('.cta'),[48,657,218,58],[1183,184,218,58],[49,490,218,58]);
-    pose($('.outline'),[300,667,1170,137],[-45,409,1520,148]);
-  }
-  // Crossfade the detail blocks across the change from stacked to horizontal.
-  if(!mob){
-    const q=clamp(0,(p-.26)/.18,1);
-    const alpha=Math.abs(q*2-1);
-    for(const el of [$('.copy'),$('.cta')]){
-      el.style.opacity=alpha;
-      if(q>=.5) {
-        el.style.left=(el.matches('.cta')?'82.15%':'52.43%');
-        el.style.top=(el.matches('.cta')?'20.44%':'18.89%');
-      }
-    }
-    if(q>=.5){
-      $('.copy').style.width='30.56%';
-      $('.copy').style.fontSize='1.28vw';
-      $('.copy p+p').style.fontSize='1.34vw';
-    }
-  }
-  const starts=mob?[[58,131],[302,133],[312,493],[253,561]]:[[866,207],[1237,235],[1159,415],[1199,602]];
-  const ends=mob?[[56,395],[172,398],[302,318],[292,405]]:[[216,346],[532,337],[844,346],[1181,345]];
-  chips.forEach((el,i)=>{
-    const home=starts[i],target=ends[i];
-    let x=mix(home[0],target[0]),y=mix(home[1],target[1]);
-    if(mob && i<2){
-      // Exit above the title, then rejoin the lower row without covering the copy.
-      const leave=clamp(0,p/.18,1), enter=clamp(0,(p-.60)/.25,1);
-      el.style.opacity=1-leave+enter;
-      el.style.pointerEvents=leave===1 && !enter?'none':'';
-      x=enter?target[0]:home[0];
-      y=enter?target[1]+(1-p)*150:home[1]-leave*20;
-    }else if(!mob){
-      // Independent waypoints keep the four chips apart as the two title lines join.
-      const mid=[[829,407],[1110,328],[956,462],[1257,463]][i];
-      const t=clamp(0,(p-.5)*2,1);
-      x=p<.5?home[0]+(mid[0]-home[0])*p*2:mid[0]+(target[0]-mid[0])*t;
-      y=p<.5?home[1]+(mid[1]-home[1])*p*2:mid[1]+(target[1]-mid[1])*t;
-    }
-    el.style.left=x/w*100+'%';
-    el.style.top=y/h*100+'%';
-    el.style.scale=mix(1,mob ? .73 : .87);
-  });
-  strip.style.top=(mob?mix(79.5,57):mix(84,52.45))+'%';
-  const start=mob?[[12,323,-3],[328,304,4],[650,304,6]]:[[-8,590,6.8],[415,610,0],[937,599,-6]];
-  const end=mob?[[28,334,0],[374,334,0],[720,334,0]]:[[330,780,0],[-10,555,9],[1065,562,-9]];
-  cards.forEach((el,i)=>{
-    el.style.left=mix(start[i][0],end[i][0])/w*100+'%';
-    el.style.width=mix(start[i][1],end[i][1])/w*100+'%';
-    el.style.top=mob?'4%':mix([9,0,7][i],[0,7,8][i])+'%';
-    el.style.transform='perspective(1400px) rotateY('+mix([9,0,-9][i],[0,15,-15][i])+'deg) rotate('+mix(start[i][2],end[i][2])+'deg)';
-    el.style.zIndex=(i===(mob||p>.36?0:1))?'3':'1';
-  });
-  if(mob)strip.style.overflowX='auto';
-}
-function startScene(){
-  trigger?.kill();intro?.kill();drift?.kill();
-  const live=!reduced.matches && window.gsap && window.ScrollTrigger;
-  root.style.setProperty('--height',scene.offsetHeight+'px');
-  root.classList.toggle('live',!!live);
-  bodies.forEach(b=>b.reset());
-  for(const el of [$('#first'),$('#last'),$('.copy'),$('.copy p+p'),$('.cta'),$('.outline'),strip,...chips,...cards])el.removeAttribute('style');
-  for(const el of document.querySelectorAll('h1 svg'))el.removeAttribute('style');
-  if(!live)return;
-  gsap.registerPlugin(ScrollTrigger);
-  trigger=ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom bottom',onUpdate:self=>layout(self.progress)});
-  layout(trigger.progress);
-  if(!scrollY && !scene.dataset.entered){
-    scene.dataset.entered='true';
-    intro=gsap.timeline().from('h1 svg',{yPercent:37,opacity:0,duration:.65,stagger:.08,ease:'power4.out'})
-      .fromTo(chips,{'--fall':'-34svh'},{'--fall':'0svh',duration:1.2,stagger:.075,ease:'bounce.out'},.13)
-      .from(strip,{y:75,duration:.95,ease:'power3.out'},.3);
-  }
-  drift=gsap.to('.outline',{xPercent:-4,duration:5,repeat:-1,yoyo:true,ease:'sine.inOut'});
-}
-startScene();
-reduced.addEventListener('change',startScene);
-let resizeTimer;
-window.addEventListener('resize',()=>{
-  clearTimeout(resizeTimer);
-  resizeTimer=setTimeout(()=>{startScene();window.ScrollTrigger?.refresh()},140);
-});
+function resetChips(){bodies.forEach(b=>b.reset())}
+window.addEventListener('resize',resetChips);
+document.fonts.ready.then(resetChips);
+reduced.addEventListener('change',resetChips);
 }
