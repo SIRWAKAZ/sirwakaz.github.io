@@ -17,7 +17,7 @@ class Page(HTMLParser):
         if 'id' in a:
             assert a['id'] not in self.ids, a
             self.ids.add(a['id'])
-        for key in ('href', 'src'):
+        for key in ('href', 'src', 'data-full'):
             if key in a:
                 self.links.append(a[key])
         for entry in a.get('srcset', '').split(','):
