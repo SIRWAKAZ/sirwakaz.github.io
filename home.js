@@ -1,52 +1,11 @@
 'use strict';
-// Home only: commit ticker, drag chips, payment rail, showcase, work list preview, counters.
+// Home only: drag chips, payment rail, showcase, work list preview, counters.
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const clamp = (a, x, b) => Math.max(a, Math.min(x, b));
 const visible = (el, cb, threshold = .35) => new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), {threshold}).observe(el);
-
-/* ---------- latest commit ticker ---------- */
-{
-  const repos = ['ledgerlift', 'lantern', 'tollgate', 'procura', 'tenancy', 'taskline', 'signalroom'];
-  const names = {ledgerlift: 'LedgerLift', lantern: 'Lantern', tollgate: 'Tollgate', procura: 'Procura', tenancy: 'Tenancy', taskline: 'Taskline', signalroom: 'Signalroom'};
-  const stamp = $('#stamp'), key = 'sirwakaz-recent-v4';
-  let latest = {repo: $('#repo').textContent, date: stamp.dateTime, message: $('#message').textContent};
-  const paint = () => {
-    const s = Math.max(0, (Date.now() - Date.parse(latest.date)) / 1000);
-    const unit = s >= 86400 ? 'day' : s >= 3600 ? 'hour' : 'minute';
-    const n = Math.floor(s / {day: 86400, hour: 3600, minute: 60}[unit]);
-    stamp.textContent = 'updated ' + (n ? `${n} ${unit}${n === 1 ? '' : 's'} ago` : 'just now');
-    stamp.dateTime = latest.date;
-    $('#repo').textContent = latest.repo; $('#message').textContent = latest.message;
-  };
-  const subject = text => {
-    const line = text.split('\n')[0].trim();
-    // housekeeping (docs, READMEs, screenshots, tidy-ups) is real but says nothing about the work
-    if (/^(?:docs?|chore|style)\b|\b(?:readme|screenshots?|tidy|typo)\b/i.test(line)) return '';
-    const t = line.replace(/^[\w-]+(?:\([^)]+\))?!?:\s*/, '');
-    return t.charAt(0).toUpperCase() + t.slice(1);
-  };
-  async function refresh() {
-    let cache; try { cache = JSON.parse(localStorage.getItem(key)); } catch {}
-    if (cache?.item && Date.parse(cache.item.date) >= Date.parse(latest.date)) latest = cache.item;
-    paint();
-    if (!navigator.onLine || Date.now() - (cache?.checked || 0) < 9e5) return;
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 7000);
-    const results = await Promise.allSettled(repos.map(async repo => {
-      const r = await fetch(`https://api.github.com/repos/SIRWAKAZ/${repo}/commits?per_page=10`, {signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
-      if (!r.ok) throw Error('feed');
-      return (await r.json()).map(({commit}) => ({repo: names[repo], date: commit.committer.date, message: subject(commit.message)}))
-        .filter(x => x.message && Number.isFinite(Date.parse(x.date)));
-    }));
-    clearTimeout(timer);
-    for (const r of results) if (r.status === 'fulfilled') for (const x of r.value) if (Date.parse(x.date) > Date.parse(latest.date)) latest = x;
-    paint();
-    try { localStorage.setItem(key, JSON.stringify({item: latest, checked: Date.now()})); } catch {}
-  }
-  refresh(); setInterval(paint, 60000);
-}
 
 /* ---------- drag chips: drift in, settle, throw with a little inertia ---------- */
 {

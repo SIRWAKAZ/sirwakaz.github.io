@@ -58,11 +58,6 @@ body{padding-top:72px}
 .iconbtn:hover{border-color:var(--ink)}
 #menu{display:none}
 
-/* ---------- ticker ---------- */
-.ticker{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 var(--pad);background:var(--gold);color:#141414;font-size:15px;white-space:nowrap;overflow:hidden}
-.ticker b{font-weight:700}
-.ticker #message{overflow:hidden;text-overflow:ellipsis}
-.ticker time{margin-left:auto;color:#3d2c00}
 
 /* ---------- buttons ---------- */
 .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:16px;white-space:nowrap;transition:border-color .2s,background .2s}
@@ -73,7 +68,7 @@ body{padding-top:72px}
 .copied{border-color:var(--green)!important}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding:clamp(24px,3vw,40px) 0 clamp(48px,5vw,72px);background:var(--canvas)}
+.hero{position:relative;padding:clamp(48px,5vw,80px) 0 clamp(48px,5vw,72px);background:var(--canvas)}
 .hero h1{font-size:clamp(48px,min(16.2vw,10vw + 44px),200px);line-height:.9;font-weight:850;letter-spacing:-.02em;margin-left:-.045em}
 .hero h1 .line{display:block;overflow:clip;padding-bottom:.04em;margin-bottom:-.04em}
 .hero h1 .line>span{display:inline-block}
@@ -349,12 +344,10 @@ dialog::backdrop{background:#0d0b08d9}
 
 /* load sequence (home only; JS adds .intro) */
 .intro .hero h1 .line>span{transform:translateY(60%)}
-.intro .ticker{transform:translateY(-100%);opacity:0}
 .intro .under{opacity:0;transform:translateY(10px)}
 .intro .chip{opacity:0}
 .ready .hero h1 .line>span{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .ready .hero h1 .line:nth-child(2)>span{transition-delay:.08s}
-.ready .ticker{transform:none;opacity:1;transition:transform .6s var(--ease) .5s,opacity .6s .5s}
 .ready .under{opacity:1;transform:none;transition:opacity .6s .35s,transform .6s var(--ease) .35s}
 .ready .chip{opacity:1;transition:opacity .5s .7s}
 
@@ -392,10 +385,7 @@ dialog::backdrop{background:#0d0b08d9}
  .nav.open{display:flex;flex-direction:column;position:absolute;right:var(--pad);top:62px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 18px;min-width:180px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
  .clock .long{display:none}
  .clock{font-size:14px}
- .ticker{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px var(--pad);white-space:normal;font-size:14px;line-height:1.4}
- .ticker #message{grid-column:1/-1;grid-row:2}
- .ticker time{grid-column:2;grid-row:1}
- .hero{padding-top:72px}
+ .hero{padding-top:84px}
  .chip{font-size:17px}
  .chip:nth-child(1){left:13%;top:36px}
  .chip:nth-child(2){left:44%;top:40px}
@@ -441,7 +431,7 @@ dialog::backdrop{background:#0d0b08d9}
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media print{
- .top,.ticker,.chips,.rail,.show,.peek,.hire .btns,dialog,.next,.anchors,.skip{display:none!important}
+ .top,.chips,.rail,.show,.peek,.hire .btns,dialog,.next,.anchors,.skip{display:none!important}
  :root,body,.surface,.canvas,.hire,.foot{background:#fff!important;color:#000!important}
  body{padding:0}
 }

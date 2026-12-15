@@ -20,11 +20,11 @@ const assert=require('node:assert/strict');
     const hit=(a,b,pad=0)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
     for(const chip of document.querySelectorAll('.chip')){
       if(!chip.checkVisibility())continue;
-      for(const t of document.querySelectorAll('.hero h1 .line>span,.under>div,.rail,.ticker,.top'))
+      for(const t of document.querySelectorAll('.hero h1 .line>span,.under>div,.rail,.top'))
         if(hit(box(chip),box(t),2))errors.push(chip.textContent+' overlaps '+t.className);
     }
     for(const el of document.querySelectorAll('a,button,input,summary,[role=tab]')){
-      if(!el.checkVisibility()||el.closest('.ticker,dialog:not([open]),.sr'))continue;
+      if(!el.checkVisibility()||el.closest('dialog:not([open]),.sr'))continue;
       if(el.matches('.item h3 a')){if(box(el.closest('.item')).height<44)errors.push('row target');continue;} // stretched link covers the row
       const r=box(el);
       if(r.width&&(r.width<44||r.height<44)&&!el.closest('p'))errors.push((el.textContent.trim()||el.getAttribute('aria-label'))+' tap target '+Math.round(r.width)+'x'+Math.round(r.height));
