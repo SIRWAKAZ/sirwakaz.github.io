@@ -6,7 +6,7 @@ for name in gsap ScrollTrigger; do
   path="assets/$name.min.js"
   if [ ! -s "$path" ]; then
     curl --connect-timeout 6 --max-time 25 -fsSL "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/$name.min.js" -o "$path.part" &&
-    grep -q '3.13.0' "$path.part" && mv "$path.part" "$path" || echo "Could not fetch $name. Native motion will be used."
+    grep -q '3.13.0' "$path.part" && mv "$path.part" "$path" || echo "Could not fetch $name. The preview will use the static layout."
   fi
 done
 echo 'Open http://127.0.0.1:8731/ once ready. Press Ctrl+C to stop.'

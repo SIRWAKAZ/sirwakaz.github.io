@@ -207,22 +207,24 @@ function layout(p){
   const starts=mob?[[58,131],[302,133],[312,493],[253,561]]:[[866,207],[1237,235],[1159,415],[1199,602]];
   const ends=mob?[[56,395],[172,398],[302,318],[292,405]]:[[216,346],[532,337],[844,346],[1181,345]];
   chips.forEach((el,i)=>{
-    const travel=mob?p:clamp(0,(p-.25)/.75,1);
     const home=starts[i],target=ends[i];
-    el.style.left=(home[0]+(target[0]-home[0])*travel)/w*100+'%';
-    el.style.top=(home[1]+(target[1]-home[1])*travel)/h*100+'%';
-    // Let the upper chips clear the title before they settle below it.
+    let x=mix(home[0],target[0]),y=mix(home[1],target[1]);
     if(mob && i<2){
-      const t=clamp(0,(p-.22)/.34,1);
-      el.style.opacity=Math.abs(t*2-1);
-      el.style.top=(t<.5?home[1]-t*36:target[1]+(1-p)*180)/h*100+'%';
+      // Exit above the title, then rejoin the lower row without covering the copy.
+      const leave=clamp(0,p/.18,1), enter=clamp(0,(p-.60)/.25,1);
+      el.style.opacity=1-leave+enter;
+      el.style.pointerEvents=leave===1 && !enter?'none':'';
+      x=enter?target[0]:home[0];
+      y=enter?target[1]+(1-p)*150:home[1]-leave*20;
+    }else if(!mob){
+      // Independent waypoints keep the four chips apart as the two title lines join.
+      const mid=[[829,407],[1110,328],[956,462],[1257,463]][i];
+      const t=clamp(0,(p-.5)*2,1);
+      x=p<.5?home[0]+(mid[0]-home[0])*p*2:mid[0]+(target[0]-mid[0])*t;
+      y=p<.5?home[1]+(mid[1]-home[1])*p*2:mid[1]+(target[1]-mid[1])*t;
     }
-    if(!mob){
-      const bend=[106,94,46,0][i]*Math.sin(Math.PI*travel);
-      el.style.top=(home[1]+(target[1]-home[1])*travel+bend)/h*100+'%';
-      if(i===0) el.style.left=(home[0]+(target[0]-home[0])*travel**1.6)/w*100+'%';
-      if(i===1) el.style.left=(home[0]+(target[0]-home[0])*travel**1.25)/w*100+'%';
-    }
+    el.style.left=x/w*100+'%';
+    el.style.top=y/h*100+'%';
     el.style.scale=mix(1,mob ? .73 : .87);
   });
   strip.style.top=(mob?mix(79.5,57):mix(84,52.45))+'%';
