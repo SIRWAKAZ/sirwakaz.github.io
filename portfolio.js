@@ -27,6 +27,11 @@
   }
   launcher.hidden=false;
   launcher.onclick=openPalette;
+  const mobileSearch=document.createElement('button');
+  mobileSearch.className='mobile-search';
+  mobileSearch.textContent='Search';
+  mobileSearch.onclick=openPalette;
+  find('#nav').append(mobileSearch);
   palette.querySelector('button').onclick=()=>palette.close();
   palette.onclick=e=>{if(e.target===palette||e.target.closest('a'))palette.close()};
   field.oninput=search;
@@ -34,6 +39,11 @@
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
       e.preventDefault();palette.open?palette.close():openPalette();
     }else if(palette.open){
+      if(e.key==='Escape'){
+        e.preventDefault();
+        palette.close();
+        return;
+      }
       const visible=items.filter(a=>!a.hidden);
       if(!visible.length)return;
       if(e.key==='Enter'&&e.target===field){e.preventDefault();visible[0].click()}

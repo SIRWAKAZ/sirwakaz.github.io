@@ -39,6 +39,7 @@ fs.mkdirSync(dir,{recursive:true});
        await page.keyboard.press('Control+k');await page.locator('#palette input').fill('tenancy');
        if(await page.locator('.results a:visible').count()!==1) errors.push('search');
        await page.keyboard.press('Escape');
+       await page.locator('#palette').waitFor({state:'hidden'});
      }
      if(name==='index'||name==='ledgerlift'){
        await page.locator('.run').click();

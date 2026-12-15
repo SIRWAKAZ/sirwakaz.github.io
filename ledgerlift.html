@@ -19,7 +19,7 @@
 <nav id="nav" aria-label="Primary">
 <a href="index.html#story">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
 </nav>
-<button class="jump" hidden aria-label="Jump to a project or section">Ctrl K</button><div class="clock">Harare <time id="clock">CAT</time><span> CAT</span></div>
+<button class="jump" hidden aria-label="Ctrl K — Jump to a project or section">Ctrl K</button><div class="clock">Harare <time id="clock">CAT</time><span> CAT</span></div>
 <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode" hidden>
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg>
 </button>
@@ -29,7 +29,7 @@
  <div class="wrap lead"><a class="back" href="index.html#story">← All work</a>
  <div class="eyebrow">Fix · C# · .NET 10 · ASP.NET Core · PostgreSQL · Dapper</div><h1>LedgerLift</h1><h2>Can two clerks overpay one invoice?</h2><p>I ported a deliberately flawed supplier ledger from .NET Framework and SQL Server to .NET 10 and PostgreSQL. Try the same two payments with and without a row lock.</p>
  <div class="anchors"><a href="#decision">Decision ↓</a><a href="#source">Code ↓</a><a href="#test">Test ↓</a></div></div>
- <div class="showcase"><div class="lab" aria-label="LedgerLift payment simulation">
+ <div class="showcase"><div class="lab" role="group" aria-label="LedgerLift payment simulation">
 <div class="labtop"><strong>Invoice · $500</strong><span>Simulation</span></div>
 <div class="modes" hidden><button aria-pressed="true">Lock off</button><button aria-pressed="false">Lock on</button></div>
 <div class="lanes"><div>Clerk A <i></i><span>Paid $300</span></div><div>Clerk B <i></i><span>Paid $300</span></div></div>
