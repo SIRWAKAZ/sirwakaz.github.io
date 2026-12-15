@@ -227,3 +227,7 @@ pre{margin:0;padding:24px;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp
  #nav.open{flex-direction:column;align-items:stretch;min-width:180px}
  #nav .mobile-search{text-align:left}
 }
+header:has(#menu[hidden]) .clock{display:none}
+@media(max-width:700px){
+ header:has(#menu[hidden]) nav{display:flex;position:static;padding:0;border:0;gap:3vw;font-size:clamp(13px,3.6vw,16px)}
+}

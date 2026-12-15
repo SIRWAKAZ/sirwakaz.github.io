@@ -30,7 +30,10 @@
   const mobileSearch=document.createElement('button');
   mobileSearch.className='mobile-search';
   mobileSearch.textContent='Search';
-  mobileSearch.onclick=openPalette;
+  mobileSearch.onclick=()=>{
+    find('#menu').focus();
+    openPalette();
+  };
   find('#nav').append(mobileSearch);
   palette.querySelector('button').onclick=()=>palette.close();
   palette.onclick=e=>{if(e.target===palette||e.target.closest('a'))palette.close()};
@@ -69,7 +72,8 @@
       tiles.forEach(t=>t.hidden=key!=='all'&&!t.dataset.tags.split(' ').includes(key));
       find('.tiles').classList.toggle('filtered',key!=='all');
       find('#rebuilt').hidden=!tiles.some(t=>!t.hidden&&!t.classList.contains('feature'));
-      find('#count').textContent=tiles.filter(t=>!t.hidden).length+' projects shown';
+      const count=tiles.filter(t=>!t.hidden).length;
+      find('#count').textContent=count===1?'1 project shown':count+' projects shown';
     };
     if(!motion.matches && document.startViewTransition)document.startViewTransition(change);
     else change();
@@ -97,7 +101,7 @@
     const mm=gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)',()=>{
       for(const item of all('.display,.chapter h3')){
-        gsap.from(item,{y:25,opacity:.3,duration:.52,ease:'power3.out',scrollTrigger:{trigger:item,start:'top 97%',once:true}});
+        gsap.from(item,{y:25,opacity:.84,duration:.52,ease:'power3.out',scrollTrigger:{trigger:item,start:'top 97%',once:true}});
       }
       for(const el of all('.counter')){
         const obj={number:0},value=+el.textContent;
