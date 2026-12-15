@@ -29,7 +29,7 @@ fs.mkdirSync(dir,{recursive:true});
  await page.mouse.move(initial.x+initial.width/2,initial.y+initial.height/2);
  await page.mouse.down();await page.mouse.move(initial.x+initial.width/2+30,initial.y+initial.height/2+12,{steps:6});await page.waitForTimeout(110);await page.mouse.up();
  const dragged=await chip.boundingBox();
- await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));await page.waitForTimeout(400);
+ await page.evaluate(()=>scrollTo(0,document.querySelector('.hero').offsetHeight-innerHeight));await page.waitForTimeout(400);
  await snap('scroll');
  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(250);
  const reduced=await page.evaluate(()=>({live:document.documentElement.classList.contains('live'),drift:document.querySelector('.outline').style.transform}));
