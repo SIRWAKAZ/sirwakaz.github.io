@@ -1,7 +1,7 @@
 @font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @view-transition{navigation:auto}
 :root{
- color-scheme:light dark;
+ color-scheme:light; /* light by default; the toggle sets data-theme=dark */
  --canvas:light-dark(#F6F6F3,#14110B);
  --surface:light-dark(#FFFFFF,#1E1911);
  --ink:light-dark(#141414,#FFF4D9);

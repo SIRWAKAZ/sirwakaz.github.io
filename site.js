@@ -5,17 +5,15 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
-const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
-/* theme */
+/* theme: light unless the visitor picks dark */
 const theme = $('#theme');
 function themeLabel(){
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+  const dark = root.dataset.theme === 'dark';
   theme.setAttribute('aria-pressed', String(dark));
   theme.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
 }
 themeLabel();
-systemDark.addEventListener('change', themeLabel);
 theme.onclick = () => {
   root.dataset.theme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
   try { localStorage.setItem('kinetic-theme', root.dataset.theme); } catch {}
