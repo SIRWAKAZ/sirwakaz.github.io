@@ -123,9 +123,10 @@
   const lab=find('.lab');
   if(!lab)return;
   const modes=all('.modes button'),lanes=all('.lanes div'),run=find('.run');
-  find('.modes').hidden=run.hidden=false;
+  const step=find('.step');
+  find('.controls').hidden=run.hidden=false;
   const invoice=50000, amount=30000, money=cents=>'$'+(cents/100).toFixed(0);
-  let sequence=0,locked=false;
+  let timer, frames, locked=false;
   function setLane(index,label,done){
     lanes[index].querySelector('span').textContent=label;
     lanes[index].style.setProperty('--done',done+'%');
@@ -135,34 +136,48 @@
     find('.outcome strong').textContent=money(paid);
     find('.outcome span').textContent=label;
   }
-  async function play(lock){
-    const token=++sequence;
-    locked=lock;
-    modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===lock)));
-    run.textContent=lock?'Replay without lock':'Replay with lock';
-    lab.classList.toggle('safe',lock);
+  function* schedule(lock){
     const explain=text=>find('.reason').textContent=text;
-    const pause=()=>motion.matches?Promise.resolve():new Promise(resolve=>setTimeout(resolve,660));
     let paid=0;
     const firstRead=invoice-paid;
     let secondRead=lock?null:invoice-paid;
     total(paid,'Reading balance');
     setLane(0,'Read '+money(firstRead),35);setLane(1,lock?'Waiting':'Read '+money(secondRead),lock?0:35);
-    explain(lock?'Clerk A locks the invoice. Clerk B waits.':'Both clerks read $500 due before either writes.');
-    await pause(); if(token!==sequence)return;
+    explain(lock?'Clerk A locks the invoice. Clerk B waits.':'In this example, both clerks read $500 due before either writes.');
+    yield;
     if(firstRead>=amount)paid+=amount;
     total(paid,money(invoice-paid)+' due');
     setLane(0,'Paid '+money(amount),100);
     if(lock)secondRead=invoice-paid;
     setLane(1,'Read '+money(secondRead),65);
     explain(lock?'Clerk A commits. Clerk B reads the new balance.':'Clerk B still has the old $500 balance.');
-    await pause(); if(token!==sequence)return;
+    yield;
     const approved=secondRead>=amount;
     if(approved)paid+=amount;
     setLane(1,approved?'Paid '+money(amount):'Refused',100);
     total(paid,paid>invoice?money(paid-invoice)+' overpaid':money(invoice-paid)+' due');
     explain(approved?'Both $300 payments went through using the same balance.':'The second $300 payment exceeds the $200 left to pay.');
   }
+  function advance(auto){
+    clearTimeout(timer);
+    if(!frames)frames=schedule(locked);
+    const {done}=frames.next();
+    step.textContent=done?'Step through':'Next step';
+    if(done)frames=null;
+    else if(auto){
+      if(motion.matches)advance(true);
+      else timer=setTimeout(()=>advance(true),660);
+    }
+  }
+  function play(lock){
+    locked=lock;
+    modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===lock)));
+    run.textContent=lock?'Replay without lock':'Replay with lock';
+    lab.classList.toggle('safe',lock);
+    frames=schedule(lock);
+    advance(true);
+  }
+  step.onclick=()=>advance(false);
   modes.forEach((b,i)=>b.onclick=()=>play(Boolean(i)));
   run.onclick=()=>play(!locked);
 })();

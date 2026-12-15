@@ -31,11 +31,11 @@
  <div class="anchors"><a href="#decision">Decision ↓</a><a href="#source">Code ↓</a><a href="#test">Test ↓</a></div></div>
  <div class="showcase"><div class="lab" role="group" aria-label="LedgerLift payment simulation">
 <div class="labtop"><strong>Invoice · $500</strong><span>Simulation</span></div>
-<div class="modes" hidden><button aria-pressed="true">Lock off</button><button aria-pressed="false">Lock on</button></div>
+<div class="controls" hidden><div class="modes"><button aria-pressed="true">Lock off</button><button aria-pressed="false">Lock on</button></div><button class="step">Step through</button></div>
 <div class="lanes"><div>Clerk A <i></i><span>Paid $300</span></div><div>Clerk B <i></i><span>Paid $300</span></div></div>
 <div class="meter"><b></b><em>$500 limit</em></div>
 <div class="outcome" role="status"><strong>$600</strong><span>$100 overpaid</span></div>
-<p class="reason">Both clerks read $500 due before either writes.</p>
+<p class="reason">In this example, both clerks read $500 due before either writes.</p>
 <div class="labfoot"><button class="run" hidden>Replay with lock</button><a href="ledgerlift.html#test">See the test ↗</a></div>
 <noscript>With locking, the first clerk pays $300. The second payment is refused because only $200 remains due.</noscript></div><figure class="device"><button type="button" class="enlarge" aria-label="Enlarge LedgerLift concurrency lab"><span>LedgerLift concurrency lab <b>⤢</b></span><img src="assets/work/ledgerlift-lab-1440.webp" srcset="assets/work/ledgerlift-lab-720.webp 720w, assets/work/ledgerlift-lab-1440.webp 1440w" sizes="(max-width: 700px) 92vw, 70vw" width="1440" height="960" alt="LedgerLift concurrency lab showing $600 paid without locking and $300 with locking" loading="lazy"></button></figure></div>
  <div class="reading">
