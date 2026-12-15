@@ -16,7 +16,7 @@ button,a{color:inherit;font:inherit;background:none;padding:0;border:none;cursor
 main{overflow:clip}
 .scene{position:relative;height:clamp(58vw,100svh,79vw);min-height:530px;container-type:size}
 .scene:after{content:"";display:block;position:absolute;top:100%;height:27vw;width:1px}
-.live main{height:calc(var(--height) + 80svh);overflow:visible}
+.live .hero{height:calc(var(--height) + 80svh);overflow:visible}
 .live .scene{position:sticky;top:0;overflow:clip}
 header{height:8.444%;display:flex;align-items:center;gap:2.25vw;padding:0 var(--pad);position:relative;z-index:12}
 .brand{width:12.3%;height:41%;margin-right:auto}
@@ -91,8 +91,8 @@ dialog button{font-size:30px;display:block;margin-left:auto;width:52px;height:44
  .card:nth-child(3){left:165%}
  .card span{font-size:3.2vw;height:7vw;padding:0 2.4vw}
 }
-html:not(.live) main{padding-bottom:27vw}
-@media(max-width:700px){html:not(.live) main{padding-bottom:61vw}html:not(.live) .strip{overflow:auto;scrollbar-width:thin;padding-top:4vw}html:not(.live) .card:nth-child(n){top:6%;transform:none;left:3%}html:not(.live) .card:nth-child(2){left:89%}html:not(.live) .card:nth-child(3){left:171%}}
+html:not(.live) .hero{padding-bottom:27vw}
+@media(max-width:700px){html:not(.live) .hero{padding-bottom:61vw}html:not(.live) .strip{overflow:auto;scrollbar-width:thin;padding-top:4vw}html:not(.live) .card:nth-child(n){top:6%;transform:none;left:3%}html:not(.live) .card:nth-child(2){left:89%}html:not(.live) .card:nth-child(3){left:171%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:701px){#menu{display:none}}
 .live .scene:after{display:none}

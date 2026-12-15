@@ -34,6 +34,7 @@ const dateFmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'2-digit',month
 function tick(){ $('#clock').textContent=clockFmt.format(new Date()); }
 tick();setInterval(tick,1000);
 
+if($('.scene')){
 const projects=['Lantern','LedgerLift','Tollgate','Procura','Tenancy','Taskline','Signalroom'];
 const cacheKey='sirwakaz-recent-v1';
 const saved={repo:'Taskline',hash:'c88834b',date:'2026-12-15T06:52:58+02:00',message:$('#message').textContent};
@@ -79,13 +80,13 @@ setInterval(()=>{if(!document.hidden)refreshFeed()}, 15*60*1000);
 const scene=$('.scene'), strip=$('.strip'), cards=[...document.querySelectorAll('.card')];
 const chips=[...document.querySelectorAll('.chip')];
 const clamp=(a,x,b)=>Math.max(a,Math.min(x,b));
-const dialog=$('dialog');
+const dialog=$('#zoom');
 cards.forEach(card=>{
   card.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||!dialog.showModal)return;
     e.preventDefault();
-    $('dialog img').src=card.href;
-    $('dialog img').alt=card.querySelector('img').alt;
+    $('#zoom img').src=card.href;
+    $('#zoom img').alt=card.querySelector('img').alt;
     dialog.showModal();
   };
 });
@@ -249,7 +250,7 @@ function startScene(){
   for(const el of document.querySelectorAll('h1 svg'))el.removeAttribute('style');
   if(!live)return;
   gsap.registerPlugin(ScrollTrigger);
-  trigger=ScrollTrigger.create({trigger:'main',start:'top top',end:'bottom bottom',onUpdate:self=>layout(self.progress)});
+  trigger=ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom bottom',onUpdate:self=>layout(self.progress)});
   layout(trigger.progress);
   if(!scrollY && !scene.dataset.entered){
     scene.dataset.entered='true';
@@ -266,9 +267,4 @@ window.addEventListener('resize',()=>{
   clearTimeout(resizeTimer);
   resizeTimer=setTimeout(()=>{startScene();window.ScrollTrigger?.refresh()},140);
 });
-document.querySelectorAll('a[href="#work"]').forEach(link=>link.onclick=e=>{
-  e.preventDefault();setMenu(false);
-  if(root.classList.contains('live'))window.scrollTo({top:$('main').offsetHeight-innerHeight,behavior:'smooth'});
-  else strip.scrollIntoView({block:'center'});
-  strip.focus({preventScroll:true});
-});
+}
