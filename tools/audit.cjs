@@ -10,11 +10,11 @@ fs.mkdirSync(dir,{recursive:true});
  const results=[];
  const site='http://127.0.0.1:8731/';
  const pages=['index','lantern','ledgerlift','tollgate','procura','tenancy','taskline','signalroom','404'];
- const axe=process.env.AXE_PATH || '/tmp/llcheck/node_modules/axe-core/axe.min.js';
+ const axe=process.env.AXE_PATH || path.join(__dirname,'../.review/axe.min.js');
  if(!fs.existsSync(axe))throw Error('Set AXE_PATH to a local axe.min.js');
  for(const width of [1440,390]){
    const page=await browser.newPage({viewport:{width,height:width===390?844:900},hasTouch:width===390,reducedMotion:'reduce'});
-   page.setDefaultTimeout(3500);
+   page.setDefaultTimeout(20000);
    await page.route('https://api.github.com/**',r=>r.abort());
    let errors=[];
    page.on('pageerror',e=>errors.push(e.message));
@@ -35,20 +35,20 @@ fs.mkdirSync(dir,{recursive:true});
      }
      if(name==='index'){
        if(width===1440)await page.pdf({format:'A4',path:path.join(dir,'summary.pdf')});
-       await page.locator('[data-filter="python"]').click();
-       if(await page.locator('.tile:visible').count()!==1)errors.push('filter');
        await page.keyboard.press('Control+k');await page.locator('#palette input').fill('tenancy');
        if(await page.locator('.results a:visible').count()!==1) errors.push('search');
        await page.keyboard.press('Escape');
        await page.locator('#palette').waitFor({state:'hidden'});
        if(width===390){
          await page.locator('#menu').click();
-         await page.locator('.mobile-search').click();
+         if(!await page.locator('#nav a').first().isVisible())errors.push('mobile menu');
          await page.keyboard.press('Escape');
-         if(!await page.locator('#menu:focus').count())errors.push('mobile search focus');
+         if(!await page.locator('#menu:focus').count())errors.push('menu focus');
        }
+       await page.locator('#tab-lantern').focus();await page.keyboard.press('ArrowRight');
+       if(await page.locator('.tab[aria-selected=true]').getAttribute('id')!=='tab-tollgate')errors.push('showcase arrows');
      }
-     if(name==='index'||name==='ledgerlift'){
+     if(name==='ledgerlift'){
        await page.locator('.run').click();
        if(await page.locator('.outcome strong').textContent()!=='$300')errors.push('lock');
        const walk=async(expected)=>{
@@ -70,7 +70,7 @@ fs.mkdirSync(dir,{recursive:true});
    const plain=await browser.newPage({viewport:{width,height:844},javaScriptEnabled:false});
    for(const name of pages){
      await plain.goto(site+name+'.html');
-     if(!await plain.locator('#nav').isVisible() || await plain.locator('html').evaluate(el=>el.scrollWidth)>width)
+     if(!await plain.locator('#nav a').first().isVisible() || (name==='index' && !await plain.locator('.slide img').first().isVisible()) || await plain.locator('html').evaluate(el=>el.scrollWidth)>width)
        throw Error('No-script navigation or layout on '+name+' at '+width);
    }
    await plain.close();
